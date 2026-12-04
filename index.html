@@ -536,7 +536,7 @@ function quote(q){
    else{
      if(charge>c.p.kg){st='no';s.notes.push('요금 적용 무게 '+charge.toFixed(2)+'kg이 이 나라 소포 한도 '+c.p.kg+'kg을 넘어요.')}
      const sz=sizeCheck(dims,c.p.len,c.p.lg); if(sz){st='no';s.notes.push(sz+'(소포 기준).')}
-     if(st!=='no'){const r=lookup(D.air,zcol(c.p.air),charge); if(r){s.fee=r.fee;s.bk=r.kg;s.sur=surOf(SUR.air[n]||0,charge)}}
+     if(st!=='no'){const r=lookup(D.air,zcol(c.p.air),charge); if(r){s.fee=r.fee;s.bk=r.kg;s.sur=surOf(SUR.air[n]||0,r.kg)}}
      s.zone=c.p.air; if(c.d&&c.d.air) s.days=c.d.air;
    }
    const ir=itemRule('air',q.item,c,n); if(ir){st=worse(st,ir.st);s.notes.unshift(ir.note)}
@@ -549,7 +549,7 @@ function quote(q){
    else{
      if(act>c.p.kg){st='no';s.notes.push('무게 '+act.toFixed(2)+'kg이 이 나라 소포 한도 '+c.p.kg+'kg을 넘어요.')}
      const sz=sizeCheck(dims,c.p.len,c.p.lg); if(sz){st='no';s.notes.push(sz+'(소포 기준).')}
-     if(st!=='no'){const r=lookup(D.sea,'Z'+c.p.sea,act); if(r){s.fee=r.fee;s.bk=r.kg;s.sur=surOf(SUR.sea[n]||0,act)}}
+     if(st!=='no'){const r=lookup(D.sea,'Z'+c.p.sea,act); if(r){s.fee=r.fee;s.bk=r.kg;s.sur=surOf(SUR.sea[n]||0,r.kg)}}
      s.zone=c.p.sea; s.notes.push('선편은 실제 무게로만 계산해요. 배송 기간은 보통 수 주에서 몇 달까지 걸려요.');
    }
    const ir=itemRule('sea',q.item,c,n); if(ir){st=worse(st,ir.st);s.notes.unshift(ir.note)}
