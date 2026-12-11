@@ -2488,12 +2488,13 @@ window.I18N = (function () {
       });
       if (!noM.length && !askM.length && !warnM.length) return;
       var chips = '';
-      if (noM.length) chips += '<span class="itag no">' + esc(t('s4.itag.no', { list: noM.map(function (s) { return mlab(s.key); }).join('·') })) + '</span>';
+      var sep = I.lang === 'kr' ? '·' : ', ';
+      if (noM.length) chips += '<span class="itag no">' + esc(t('s4.itag.no', { list: noM.map(function (s) { return mlab(s.key); }).join(sep) })) + '</span>';
       if (askM.length) chips += '<span class="itag ask">' + esc(t('s4.itag.ask')) + '</span>';
       if (!noM.length && !askM.length && warnM.length) chips += '<span class="itag warn">' + esc(t('s4.itag.warn')) + '</span>';
       var lines = reasonGroups(noM.concat(askM)).slice(0, 3).map(function (g) {
-        var hasLab = g.m.some(function (k) { return g.t.indexOf(MLAB[k]) >= 0; });
-        var lab = hasLab ? '' : '<b>' + esc(g.m.map(function (k) { return mshort(k); }).join('·')) + '</b> ';
+        var hasLab = g.m.some(function (k) { return g.t.indexOf(MSHORT[k]) >= 0 || g.t.indexOf(MLAB[k]) >= 0; });
+        var lab = hasLab ? '' : '<b>' + esc(g.m.map(function (k) { return mshort(k); }).join(I.lang === 'kr' ? '·' : ', ')) + '</b> ';
         var body = tr(g.t);
         /* 번역문 뒤에 붙는 " — restricted items: ..." 형태는 라벨과 겹치므로 그대로 둔다 */
         return lab + esc(body);
