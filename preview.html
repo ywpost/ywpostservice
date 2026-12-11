@@ -2353,8 +2353,8 @@ window.I18N = (function () {
     }
     return t('s4.notice.general');
   }
-  function priceHTML(n, small) {
-    return I.num(n) + '<small>' + I.cur() + '</small>';
+  function priceHTML(n) {
+    return I.num(n) + '<small>' + (I.lang === 'kr' ? '' : ' ') + I.cur() + '</small>';
   }
   function render4() {
     var Q = quoteAll(), n = Q.n;
@@ -2940,8 +2940,9 @@ window.I18N = (function () {
   }
 
   /* 복사 결과 안내 시트 */
-  var lastText = '';
+  var lastText = '', lastOk = false;
   function openSheet(okv) {
+    lastOk = !!okv;
     var sh = $('sendSheet');
     if (!sh) return;
     var kr = I.lang === 'kr';
@@ -3057,6 +3058,11 @@ window.I18N = (function () {
   }
   function applyLang() {
     I.apply(document);
+    document.title = I.lang === 'kr' ? '정읍영원우체국 해외배송 견적기'
+      : I.lang === 'ja' ? 'チョンウプ・ヨンウォン郵便局 海外発送 見積'
+        : 'Jeongeup Yeongwon Post Office · International Shipping Quote';
+    var sh = $('sendSheet');
+    if (sh && !sh.hidden) openSheet(lastOk);
     langButtons();
     /* 4단계 상담 링크: KR=카카오톡, EN/JP=인스타 DM */
     var kak = $('kakao');
