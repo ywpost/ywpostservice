@@ -906,6 +906,9 @@ window.I18N = (function () {
   K('step.5', '접수', 'Submit', '受付');
   K('lang.aria', '언어 선택', 'Language', '言語を選択');
 
+  K('s4.h', '요금', 'Price', '料金');
+  K('s5.h', '사전접수', 'Pre-registration', '事前受付');
+
   /* 1단계 */
   K('s1.title', '어디로 보내세요?', 'Where are you sending to?', 'どこへ送りますか？');
   K('s1.lead', '나라를 고르면 보낼 수 있는 방법과 요금을 알려 드려요.', 'Pick a country and we\'ll show the services and prices available.', '国を選ぶと、送れる方法と料金をご案内します。');
@@ -962,7 +965,7 @@ window.I18N = (function () {
   K('s4.no.title', '지금은 보낼 수 없는 방법 {n}가지 · {list}', 'Unavailable right now: {n} · {list}', '現在送れない方法{n}件・{list}');
   K('s4.no.none', '이 나라로는 접수가 어려워요.', 'Shipping to this country is difficult at the moment.', 'この国への受付は難しい状況です。');
   K('s4.itemsum.title', '품목별 제한·확인 사항', 'Restrictions by item', '品目ごとの制限・確認事項');
-  K('s4.itag.no', '{list} 불가', 'No {list}', '{list} 不可');
+  K('s4.itag.no', '{list} 불가', '{list} not allowed', '{list} 不可');
   K('s4.itag.ask', '우체국 확인 필요', 'Post office check', '郵便局の確認が必要');
   K('s4.itag.warn', '접수 전 확인', 'Check first', '受付前の確認');
   K('s4.reflab', '참고 금액', 'Reference price', '参考料金');
@@ -977,7 +980,7 @@ window.I18N = (function () {
   K('s4.bdg.ask', '우체국 확인 필요', 'Check needed', '要確認');
   K('s4.bdg.warn', '접수 전 확인', 'Check first', '受付前確認');
   K('s4.tag.prem', 'FedEx 제휴', 'FedEx partner', 'FedEx提携');
-  K('s4.tag.air', '비행기 소포', 'Air parcel', '航空小包');
+  K('s4.tag.air', '비행기 소포', 'by air', '航空便');
   K('s4.fact.ask', '이 방법은 담으신 물건 때문에 <b>우체국 확인이 먼저</b> 필요해요. 확인 결과에 따라 접수 여부와 요금이 정해져요.', 'Because of your items, <b>we need to check with the post office first</b>. Acceptance and price depend on the result.', '品物のため<b>郵便局の確認が先に必要</b>です。確認結果により受付可否と料金が決まります。');
   K('s4.fact.comp', '요금 구성: {fee} + 추가운송수수료 {sur} + 상자 <b>0원</b> = <b>{total}</b>', 'Price: {fee} + surcharge {sur} + box <b>{box}</b> = <b>{total}</b>', '料金内訳：{fee}＋追加運送手数料 {sur}＋箱<b>{box}</b>＝<b>{total}</b>');
   K('s4.fact.comp.simple', '요금 구성: {fee} + 상자 <b>0원</b> = <b>{total}</b>', 'Price: {fee} + box <b>{box}</b> = <b>{total}</b>', '料金内訳：{fee}＋箱<b>{box}</b>＝<b>{total}</b>');
@@ -1045,7 +1048,7 @@ window.I18N = (function () {
   K('s5.required', '필수', 'required', '必須');
   K('s5.privacy', '입력한 정보는 서버에 저장되지 않으며 창을 닫으면 즉시 삭제됩니다. 접수 내용은 카카오톡으로 보내실 때만 우체국에 전달돼요.', 'Your details are not saved on any server and are deleted as soon as you close this page. They reach us only when you send them via KakaoTalk or Instagram DM.', '入力内容はサーバーに保存されず、画面を閉じるとすぐに削除されます。受付内容はカカオトークまたはInstagram DMで送信した時だけ郵便局に届きます。');
   K('s5.preview', '접수 내용 미리보기', 'Preview registration details', '受付内容のプレビュー');
-  K('s5.send', '접수 내용 복사하고 카카오톡 보내기', 'Copy details and send on KakaoTalk', '受付内容をコピーしてカカオで送る');
+  K('s5.send', '접수 내용 복사하고 카카오톡 보내기', 'Copy details and send', '受付内容をコピーして送る');
   K('s5.send.ask', '확인 요청 내용 복사하고 카카오톡 보내기', 'Copy the confirmation request and send', '確認依頼をコピーして送る');
   K('s5.change', '변경', 'Change', '変更');
   K('s5.needcheck', '확인 필요', 'Check needed', '要確認');
@@ -1164,7 +1167,7 @@ window.I18N = (function () {
 
   /* 4단계 견적 복사문 */
   K('qs.title', '[정읍영원우체국 해외배송 견적]', '[Jeongeup Yeongwon Post Office — Shipping quote]', '【チョンウプ・ヨンウォン郵便局 海外発送 見積】');
-  K('qs.box', ' 상자 ', ' box ', ' 箱 ');
+  K('qs.box', ' 상자 ', ' ', ' ');
   K('qs.own', '직접 포장', 'own packaging', '自分で梱包');
 
   /* ---------- 나라 이름 ---------- */
@@ -1391,7 +1394,7 @@ window.I18N = (function () {
     var subj = m[3].replace(/[.\s]+$/, '');
     var tx = SUBJ[subj];
     var s = tx ? tx[lg === 'en' ? 0 : 1] : subj;
-    return nat + (lg === 'en' ? ' — ' + kind + ': ' + s : ' — ' + kind + '：' + s);
+    return (nat + (lg === 'en' ? ' — ' + kind + ': ' + s : ' — ' + kind + '：' + s)) + (lg === 'en' ? '.' : '。');
   }
   /* 서비스 이름 (한국어 원문 → 현재 언어) */
   function sv(k, lg) {
@@ -1735,7 +1738,7 @@ window.I18N = (function () {
 
   <!-- 4 요금 -->
   <section class="screen" id="s4" aria-labelledby="h4t">
-    <h2 id="h4t" class="sr">요금</h2>
+    <h2 id="h4t" class="sr" data-i18n="s4.h">요금</h2>
     <div class="crumb" id="crumb"></div>
     <div id="askAlert"></div>
     <div id="itemSum"></div>
@@ -1751,7 +1754,7 @@ window.I18N = (function () {
 
   <!-- 5 접수 -->
   <section class="screen" id="s5" aria-labelledby="h5t">
-    <h2 id="h5t" class="sr">사전접수</h2>
+    <h2 id="h5t" class="sr" data-i18n="s5.h">사전접수</h2>
     <div class="sumbar" id="sumbar"></div>
     <div id="askStep5"></div>
 
@@ -2125,8 +2128,11 @@ window.I18N = (function () {
     var cq = norm(q);
     if (!cq) {
       var head = QUICK.slice();
-      NAMES.forEach(function (n) { if (head.indexOf(n) < 0) head.push(n); });
-      return head;
+      var rest = NAMES.filter(function (n) { return head.indexOf(n) < 0; });
+      if (I.lang !== 'kr') {
+        rest = rest.slice().sort(function (a, b) { return cnOf(a).localeCompare(cnOf(b), I.lang === 'ja' ? 'ja' : 'en'); });
+      }
+      return head.concat(rest);
     }
     var list = NAMES.filter(function (n) { return matches(q, searchBlob(n)); });
     if (cq) {
@@ -2355,7 +2361,7 @@ window.I18N = (function () {
     var bxName = Q.bx.id === 'own' ? t('s4.crumb.own') : (I.box(Q.bx.id) ? I.box(Q.bx.id).name : Q.bx.name);
     $('crumb').innerHTML = flag(n) + '<b style="color:var(--ink);font-weight:700">' + esc(cnOf(n)) + '</b><span>·</span><span>' +
       esc(S.items.map(function (id) { return itemName(id); }).join('·')) + '</span><span>·</span><span>' +
-      esc(bxName) + (Q.kg ? '(' + Q.kg + 'kg)' : '') + '</span>';
+      esc(bxName) + (Q.kg ? (I.lang === 'kr' ? '(' : ' (') + Q.kg + 'kg)' : '') + '</span>';
 
     /* 안내 1줄 접이식 */
     var nt = ENGINE.notices(n);
@@ -2438,10 +2444,11 @@ window.I18N = (function () {
           var txt = String(x).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
           if (!txt || isNoiseNote(txt)) return;
           var who = (s.noteItems && s.noteItems[i] && S.items.length > 1) ? itemName(s.noteItems[i]) + ': ' : '';
-          if (lines.indexOf(who + txt) < 0) lines.push(who + txt);
+          var lineTxt = who + tr(txt);
+          if (lines.indexOf(lineTxt) < 0) lines.push(lineTxt);
         });
         if (!lines.length) lines.push(t('s4.no.none'));
-        return '<div class="al n"><b>' + esc(mlab(s.key)) + '</b><span>' + lines.map(function (x) { return esc(tr(x)); }).join('<br>') + '</span></div>';
+        return '<div class="al n"><b>' + esc(mlab(s.key)) + '</b><span>' + lines.map(function (x) { return esc(x); }).join('<br>') + '</span></div>';
       }).join('');
     } else { nf.hidden = true; nf.open = false; }
   }
