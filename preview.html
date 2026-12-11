@@ -1580,8 +1580,13 @@ window.I18N = (function () {
   function tr(text) {
     if (lang === 'kr' || text == null) return text;
     var s = String(text);
-    if (NOTICE_TEXT[s] || NOTICE_JA[s]) return lang === 'ja' ? (NOTICE_JA[s] || NOTICE_TEXT[s]) : (NOTICE_TEXT[s] || NOTICE_JA[s]);
-    return s.split(' · ').map(trPart).join(' · ');
+    if (NOTICE_TEXT[s] || NOTICE_JA[s]) {
+      var nt = lang === 'ja' ? (NOTICE_JA[s] || NOTICE_TEXT[s]) : (NOTICE_TEXT[s] || NOTICE_JA[s]);
+      return nt;
+    }
+    var out = s.split(' · ').map(trPart).join(' · ');
+    if (lang === 'ja') out = out.replace(/。[ 　]+/g, '。');
+    return out;
   }
   function trLabel(text) {
     if (lang === 'kr' || !text) return text;
@@ -2026,11 +2031,15 @@ window.I18N = (function () {
   var MSHORT = { ems: 'EMS', prem: 'EMS 프리미엄', air: '항공', sea: '선편' };
   function mlab(k) {
     if (I.lang === 'kr') return MLAB[k] || k;
-    return { ems: 'EMS', prem: 'EMS Premium', air: I.lang === 'ja' ? '航空小包' : 'Air parcel', sea: I.lang === 'ja' ? '船便小包' : 'Sea mail' }[k] || k;
+    return (I.lang === 'ja'
+      ? { ems: 'EMS', prem: 'EMSプレミアム', air: '航空小包', sea: '船便小包' }
+      : { ems: 'EMS', prem: 'EMS Premium', air: 'Air parcel', sea: 'Sea mail' })[k] || k;
   }
   function mshort(k) {
     if (I.lang === 'kr') return MSHORT[k] || MLAB[k] || k;
-    return { ems: 'EMS', prem: 'EMS Premium', air: I.lang === 'ja' ? '航空' : 'Air', sea: I.lang === 'ja' ? '船便' : 'Sea' }[k] || k;
+    return (I.lang === 'ja'
+      ? { ems: 'EMS', prem: 'EMSプレミアム', air: '航空', sea: '船便' }
+      : { ems: 'EMS', prem: 'EMS Premium', air: 'Air', sea: 'Sea' })[k] || k;
   }
   function daysText(s) {
     if (s.key === 'sea') return t('s4.days.sea');
@@ -2354,7 +2363,7 @@ window.I18N = (function () {
     return t('s4.notice.general');
   }
   function priceHTML(n) {
-    return I.num(n) + '<small>' + (I.lang === 'kr' ? '' : ' ') + I.cur() + '</small>';
+    return I.num(n) + '<small>' + (I.lang === 'en' ? ' ' : '') + I.cur() + '</small>';
   }
   function render4() {
     var Q = quoteAll(), n = Q.n;
