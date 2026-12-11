@@ -49,7 +49,11 @@ svg{display:block}
   background:rgba(241,245,249,.94);backdrop-filter:saturate(180%) blur(14px);
   border-bottom:1px solid var(--line2);
 }
-.brand{display:flex;align-items:center;gap:9px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:9px;padding:0 14px 0 18px;flex-wrap:wrap}
+.langs{margin-left:auto;display:flex;gap:3px;background:#E8EEF7;padding:3px;border-radius:11px;flex:0 0 auto}
+.langs button{height:28px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--pri-d);box-shadow:0 1px 3px rgba(30,41,59,.12)}
+.langs button:active{transform:scale(.97)}
 .mark{width:28px;height:28px;border-radius:9px;background:var(--pri);display:grid;place-items:center;flex:0 0 auto}
 .mark svg{width:17px;height:17px}
 .who b{display:block;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
@@ -90,6 +94,12 @@ h2{font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.32}
   padding:0 42px 0 42px;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s;
 }
 .search input:focus{border-color:var(--pri-line);box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.isearch{margin-top:13px}
+.isearch input{height:44px;font-size:14px}
+.iqres{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.iqres button{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:10px;background:#fff;border:1.5px solid var(--pri-line);font-size:12.5px;font-weight:700;color:var(--pri-d)}
+.iqres button:active{background:var(--pri-l)}
+.iqres .none{font-size:12.5px;color:var(--ink3);padding:2px 2px}
 .search input::placeholder{color:#94A3B8}
 .xbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;color:var(--ink3);display:none;place-items:center}
 .xbtn.on{display:grid}
@@ -371,6 +381,9 @@ form#f{margin-top:18px;display:flex;flex-direction:column;gap:12px}
   animation:sheetup .26s cubic-bezier(.22,1,.36,1);
 }
 .sheet-card .btn{width:100%}
+.btn.ig{background:#E1306C;color:#fff}
+.btn.ig:active{background:#C13584}
+.ss-alt{font-size:12px;color:var(--ink2);text-align:center;line-height:1.45;letter-spacing:-.01em;margin:2px 0 0}
 .ss-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--ok-l);color:var(--ok);font-size:20px;font-weight:800;margin:2px auto 0}
 .ss-ic.warn{background:var(--warn-l);color:var(--warn)}
 .sheet-card h3{text-align:center;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
@@ -865,63 +878,863 @@ function splitOneLine(raw){
   return out;
 }
 </script>
+<script>
+/* =====================================================================
+   정읍영원우체국 해외배송 견적기 — 다국어(한국어 · English · 日本語)
+   data.js 의 계산 결과(한국어 안내문)는 tr() 이 문장 단위로 번역하고,
+   화면 문구는 t() 사전으로 바꾼다. 값·계산·디자인은 건드리지 않는다.
+   ===================================================================== */
+window.I18N = (function () {
+  'use strict';
+
+  var lang = 'kr';
+  var HTML_LANG = { kr: 'ko', en: 'en', ja: 'ja' };
+
+  /* ---------- 화면 문구 사전 ---------- */
+  var UI = { kr: {}, en: {}, ja: {} };
+
+  function K(k, kr, en, ja) { UI.kr[k] = kr; UI.en[k] = en; UI.ja[k] = ja; }
+
+  /* 헤더 */
+  K('brand.name', '정읍영원우체국', 'Jeongeup Yeongwon Post Office', 'チョンウプ・ヨンウォン郵便局');
+  K('brand.sub', '해외배송 견적 · 사전접수', 'International shipping quote & pre-registration', '海外発送の見積・事前受付');
+  K('steps.aria', '진행 단계', 'Progress steps', '進行ステップ');
+  K('step.1', '나라', 'Country', '国');
+  K('step.2', '물건', 'Item', '品物');
+  K('step.3', '상자', 'Box', '箱');
+  K('step.4', '요금', 'Price', '料金');
+  K('step.5', '접수', 'Submit', '受付');
+  K('lang.aria', '언어 선택', 'Language', '言語を選択');
+
+  K('s4.h', '요금', 'Price', '料金');
+  K('s5.h', '사전접수', 'Pre-registration', '事前受付');
+
+  /* 1단계 */
+  K('s1.title', '어디로 보내세요?', 'Where are you sending to?', 'どこへ送りますか？');
+  K('s1.lead', '나라를 고르면 보낼 수 있는 방법과 요금을 알려 드려요.', 'Pick a country and we\'ll show the services and prices available.', '国を選ぶと、送れる方法と料金をご案内します。');
+  K('s1.search.ph', '나라 이름 검색 (미국, USA, ㅁㄱ)', 'Search country (USA, Japan, 한국)', '国名で検索（アメリカ、USA、日本）');
+  K('s1.search.aria', '나라 이름 검색', 'Search country name', '国名を検索');
+  K('s1.clear', '지우기', 'Clear', 'クリア');
+  K('s1.quick.aria', '자주 찾는 나라', 'Popular countries', 'よく使う国');
+  K('s1.list.aria', '나라 목록', 'Country list', '国の一覧');
+  K('s1.empty', '찾는 나라가 없어요. 인스타그램 DM(@kpost_yw)이나 카카오톡으로 물어봐 주세요.', 'We couldn\'t find that country. Message us on Instagram DM (@kpost_yw) or KakaoTalk.', '該当する国が見つかりません。Instagram DM（@kpost_yw）またはカカオトークでお問い合わせください。');
+  K('s1.selected', '선택됨', 'Selected', '選択中');
+  K('s1.all', '모든 나라 보기 ({n})', 'Show all countries ({n})', 'すべての国を見る（{n}）');
+
+  /* 2단계 */
+  K('s2.eyebrow', '2단계 · 물건', 'Step 2 · Item', 'ステップ2・品物');
+  K('s2.title', '무엇을 보내세요?', 'What are you sending?', '何を送りますか？');
+  K('s2.lead', '여러 개를 고르셔도 돼요. 고른 물건에 따라 보낼 수 있는 방법이 달라져요.', 'You can pick more than one. The services available depend on the contents.', '複数選べます。品物によって送れる方法が変わります。');
+  K('s2.aria', '물건 종류', 'Item categories', '品物の種類');
+  K('s2.search.ph', '품목 검색 (라면, 화장품, 향수)', 'Search item (ramen, cosmetics, perfume)', '品目で検索（ラーメン、化粧品、香水）');
+  K('s2.search.aria', '품목 검색', 'Search item', '品目を検索');
+  K('s2.search.none', '찾는 품목이 없어요. 비슷한 종류를 골라 주세요.', 'No match. Please pick the closest category.', '見つかりません。近い種類を選んでください。');
+  K('s2.search.hit', '눌러서 고르기', 'Tap to select', 'タップして選択');
+  K('s2.picked', '<b>{names}</b>을(를) 고르셨어요. 이 물건들로 견적을 내 드려요.', 'You picked <b>{names}</b>. We\'ll quote with these items.', '<b>{names}</b>を選びました。この品物で見積もります。');
+  K('s2.picked.many', '<b>{names}</b> {n}가지를 고르셨어요. 이 물건들로 견적을 내 드려요.', 'You picked {n} categories: <b>{names}</b>. We\'ll quote with these items.', '<b>{names}</b>の{n}種類を選びました。この品物で見積もります。');
+  K('s2.none', '보내실 물건을 하나 이상 골라 주세요. 물건에 따라 보낼 수 있는 방법이 달라져요.', 'Pick at least one item. The services available depend on the contents.', '送る品物を1つ以上選んでください。品物によって送れる方法が変わります。');
+  K('s2.next', '다음 · 상자 고르기', 'Next · Choose a box', '次へ・箱を選ぶ');
+
+  /* 3단계 */
+  K('s3.eyebrow', '3단계 · 상자', 'Step 3 · Box', 'ステップ3・箱');
+  K('s3.title', '어떤 상자에 담으세요?', 'Which box will you use?', 'どの箱に入れますか？');
+  K('s3.lead', '우체국 상자는 값이 0원이에요. 담을 물건이 애매하면 큰 상자를 고르셔도 돼요.', 'Korea Post boxes are free. If you\'re unsure, a bigger box is fine.', '郵便局の箱は無料です。迷ったら大きめの箱で大丈夫です。');
+  K('s3.aria', '상자 종류', 'Box types', '箱の種類');
+  K('s3.dims.w', '가로 cm', 'Width cm', '幅 cm');
+  K('s3.dims.l', '세로 cm', 'Length cm', '奥行 cm');
+  K('s3.dims.h', '높이 cm', 'Height cm', '高さ cm');
+  K('s3.weight', '무게', 'Weight', '重さ');
+  K('s3.kg.aria', '무게(kg)', 'Weight (kg)', '重さ（kg）');
+  K('s3.minus', '0.5kg 줄이기', 'Decrease by 0.5 kg', '0.5kg減らす');
+  K('s3.plus', '0.5kg 늘리기', 'Increase by 0.5 kg', '0.5kg増やす');
+  K('s3.hint.vol', '상자 크기로 계산한 부피무게는 약 <b>{kg}kg</b>이에요. 항공은 실중량과 부피무게 중 무거운 쪽으로 요금을 매겨요.', 'The volumetric weight from your box size is about <b>{kg} kg</b>. Air parcels are charged by the heavier of actual and volumetric weight.', '箱のサイズから計算した容積重量は約<b>{kg}kg</b>です。航空便は実重量と容積重量の重い方で料金を計算します。');
+  K('s3.hint.none', '무게를 모르면 비워 두세요. 2kg은 운동화 한 켤레 정도예요.', 'Leave it blank if you don\'t know. 2 kg is about one pair of sneakers.', 'わからなければ空欄で大丈夫です。2kgはスニーカー1足程度です。');
+  K('s3.next', '다음 · 요금 보기', 'Next · See prices', '次へ・料金を見る');
+
+  /* 4단계 */
+  K('s4.crumb.own', '직접 포장', 'Own packaging', '自分で梱包');
+  K('s4.notice.delay', '배송 지연 안내', 'Delivery delay notice', '配送遅延のお知らせ');
+  K('s4.notice.customs', '관세·면세 안내', 'Customs & duty-free notice', '関税・免税のご案内');
+  K('s4.notice.general', '발송 안내', 'Shipping notice', '発送のご案内');
+  K('s4.notice.more', ' 외 {n}건', ' +{n} more', ' 他{n}件');
+  K('s4.alert.title', '바로 접수되지 않아요', 'Not accepted as-is', 'そのままでは受付できません');
+  K('s4.alert.sub', '우체국 확인이 필요해요', 'The post office needs to confirm', '郵便局の確認が必要です');
+  K('s4.alert.p', '담으신 <b>{names}</b> 때문에 일부 방법은 그대로는 접수되지 않아요. 아래 <b>우체국 확인이 필요한 방법</b>은 요금만 참고로 보여드린 것이고, 확인을 거쳐 접수돼요.', 'Because of <b>{names}</b>, some services can\'t be accepted as they are. The <b>services needing confirmation</b> below show a reference price only; they are accepted after we check.', '<b>{names}</b>のため、一部の方法はそのままでは受付できません。下の<b>郵便局の確認が必要な方法</b>は参考料金で、確認後に受付となります。');
+  K('s4.asksec.title', '우체국 확인이 필요한 방법 {n}가지', '{n} service(s) needing confirmation', '郵便局の確認が必要な方法{n}件');
+  K('s4.asksec.d', '아래 요금은 참고용이에요 · 확인 후에 접수돼요', 'Prices below are for reference · accepted after confirmation', '下の料金は参考です・確認後に受付');
+  K('s4.no.title', '지금은 보낼 수 없는 방법 {n}가지 · {list}', 'Unavailable right now: {n} · {list}', '現在送れない方法{n}件・{list}');
+  K('s4.no.none', '이 나라로는 접수가 어려워요.', 'Shipping to this country is difficult at the moment.', 'この国への受付は難しい状況です。');
+  K('s4.itemsum.title', '품목별 제한·확인 사항', 'Restrictions by item', '品目ごとの制限・確認事項');
+  K('s4.itag.no', '{list} 불가', '{list} not allowed', '{list} 不可');
+  K('s4.itag.ask', '우체국 확인 필요', 'Post office check', '郵便局の確認が必要');
+  K('s4.itag.warn', '접수 전 확인', 'Check first', '受付前の確認');
+  K('s4.reflab', '참고 금액', 'Reference price', '参考料金');
+  K('s4.refnote', '바로 접수되는 금액이 아니에요 · 확인 후 정해져요', 'Not a confirmed price · set after we check', '確定料金ではありません・確認後に決まります');
+  K('s4.disclab', '인터넷 사전접수 할인가', 'Online pre-registration price', 'インターネット事前受付の割引価格');
+  K('s4.counter', '우체국 창구에서 바로 접수하면 {n}', 'At the counter: {n}', '郵便局の窓口で受付けると{n}');
+  K('s4.nodisc', '사전접수 할인이 없는 방법이에요 · 창구 요금과 같아요', 'No online discount · same as the counter price', '事前受付割引はありません・窓口料金と同じです');
+  K('s4.askprice', '요금 문의', 'Price on request', '料金はお問い合わせ');
+  K('s4.askprice2', '담은 물건 때문에 보낼 수 있는지 확인이 필요해요', 'We need to check whether this can ship because of your items', '品物のため送れるか確認が必要です');
+  K('s4.bdg.fast', '가장 빠름', 'Fastest', '最速');
+  K('s4.bdg.cheap', '가장 저렴', 'Cheapest', '最安');
+  K('s4.bdg.ask', '우체국 확인 필요', 'Check needed', '要確認');
+  K('s4.bdg.warn', '접수 전 확인', 'Check first', '受付前確認');
+  K('s4.tag.prem', 'FedEx 제휴', 'FedEx partner', 'FedEx提携');
+  K('s4.tag.air', '비행기 소포', 'by air', '航空便');
+  K('s4.fact.ask', '이 방법은 담으신 물건 때문에 <b>우체국 확인이 먼저</b> 필요해요. 확인 결과에 따라 접수 여부와 요금이 정해져요.', 'Because of your items, <b>we need to check with the post office first</b>. Acceptance and price depend on the result.', '品物のため<b>郵便局の確認が先に必要</b>です。確認結果により受付可否と料金が決まります。');
+  K('s4.fact.comp', '요금 구성: {fee} + 추가운송수수료 {sur} + 상자 <b>0원</b> = <b>{total}</b>', 'Price: {fee} + surcharge {sur} + box <b>{box}</b> = <b>{total}</b>', '料金内訳：{fee}＋追加運送手数料 {sur}＋箱<b>{box}</b>＝<b>{total}</b>');
+  K('s4.fact.comp.simple', '요금 구성: {fee} + 상자 <b>0원</b> = <b>{total}</b>', 'Price: {fee} + box <b>{box}</b> = <b>{total}</b>', '料金内訳：{fee}＋箱<b>{box}</b>＝<b>{total}</b>');
+  K('s4.fact.save', '인터넷 사전접수 5% 할인 − <b>{n}</b>', 'Online pre-registration 5% off − <b>{n}</b>', 'インターネット事前受付 5%割引 −<b>{n}</b>');
+  K('s4.fact.rate', '요금이 30만원을 넘어 자동 감액 {a}%{b}', 'Over 300,000 KRW: automatic reduction {a}%{b}', '30万ウォン超のため自動減額 {a}%{b}');
+  K('s4.fact.rate.b', ' (사전접수 {b}%)', ' (pre-registration {b}%)', '（事前受付 {b}%）');
+  K('s4.fact.weight', '무게 계산: {t}', 'Weight basis: {t}', '重量計算：{t}');
+  K('s4.fact.days', '예상 소요일: {t}', 'Estimated delivery: {t}', 'お届け目安：{t}');
+  K('s4.fact.insure', '보상: 파손·분실 때 세관신고서에 적은 물건 값 기준 · EMS·소포는 최대 40 SDR + 1kg당 4.5 SDR (1 SDR 약 2,012원)', 'Compensation: based on the value declared on the customs form · EMS and parcels up to 40 SDR + 4.5 SDR per kg (1 SDR ≈ 2,012 KRW)', '補償：破損・紛失時は通関申告書に記載した品物の価額が基準・EMS・小包は最大40 SDR＋1kgあたり4.5 SDR（1 SDR 約2,012ウォン）');
+  K('s4.w.sea', '선편은 실중량 {kg}kg으로만 계산해요(부피무게 미적용)', 'Sea mail is charged on actual weight only ({kg} kg; no volumetric weight)', '船便は実重量{kg}kgのみで計算します（容積重量は適用外）');
+  K('s4.w.kg', '실중량 {kg}kg', 'actual weight {kg} kg', '実重量{kg}kg');
+  K('s4.w.unknown', '상자 크기를 알려주시면 더 정확해져요', 'add the box size for a more precise quote', '箱のサイズを入れるとより正確になります');
+  K('s4.w.vol', '부피무게 약 {v}kg (상자 크기로 계산)', 'volumetric weight about {v} kg (from box size)', '容積重量 約{v}kg（箱サイズから計算）');
+  K('s4.w.both', '실중량 {kg}kg · 부피무게 약 {v}kg → {applied} 적용', 'actual {kg} kg · volumetric about {v} kg → {applied} applies', '実重量{kg}kg・容積重量 約{v}kg → {applied}を適用');
+  K('s4.w.applied.kg', '실중량 {kg}kg', 'actual weight {kg} kg', '実重量{kg}kg');
+  K('s4.w.applied.vol', '부피무게 {v}kg', 'volumetric weight {v} kg', '容積重量{v}kg');
+  K('s4.days.sea', '배로 1~3개월', '1–3 months by sea', '船便で1〜3か月');
+  K('s4.days.range', '보통 {a}~{b}일', 'usually {a}–{b} days', '通常{a}〜{b}日');
+  K('s4.days.fast', '빠른 특송', 'express delivery', '速い特急');
+  K('s4.days.ask', '기간은 문의', 'time on request', '期間はお問い合わせ');
+  K('s4.save.disc', '🎁 상자값 0원 + 사전접수 5% 할인 = {n}원 절약', '🎁 Free box + 5% online discount = save {n} KRW', '🎁 箱代0ウォン＋事前受付5%割引＝{n}ウォンお得');
+  K('s4.save.box', '🎁 상자값 0원 · 우체국 상자는 서비스로 드려요', '🎁 Box free · Korea Post boxes are on us', '🎁 箱代0ウォン・郵便局の箱は無料サービス');
+  K('s4.asknote', '담으신 물건 때문에 <b>바로 접수되지 않아요</b>. 우체국 확인을 거쳐 접수돼요.', 'Because of your items this <b>can\'t be accepted as-is</b>. We accept it after checking.', '品物のため<b>そのままでは受付できません</b>。確認後に受付します。');
+  K('s4.go.ask', '확인 후 접수 문의하기', 'Ask us to check and register', '確認後に受付を相談');
+  K('s4.go.now', '이 방법으로 접수하기', 'Register with this service', 'この方法で受付');
+  K('s4.more', '상세 계산 보기', 'See the calculation', '詳細計算を見る');
+  K('s4.copy', '견적만 복사', 'Copy quote', '見積だけコピー');
+  K('s4.kakao', '카톡 상담', 'KakaoTalk', 'カカオ相談');
+  K('s4.ig', 'Instagram DM', 'Instagram DM', 'Instagram DM');
+  K('s4.tiny', '표시 요금은 인터넷우체국 사전접수 기준 예상 금액이에요. 접수할 때 확정돼요.', 'Prices are estimates based on Korea Post online pre-registration and are confirmed at acceptance.', '表示料金はインターネット郵便局の事前受付基準の目安です。受付時に確定します。');
+
+  /* 5단계 */
+  K('s5.tabs.aria', '주소 입력 방법', 'Address entry method', '住所の入力方法');
+  K('s5.tab.search', '🔍 해외 주소 검색', '🔍 Search overseas address', '🔍 海外住所を検索');
+  K('s5.tab.paste', '📋 한 줄 주소 붙여넣기', '📋 Paste one-line address', '📋 一行住所を貼り付け');
+  K('s5.addr.ph', '영문 주소나 건물 이름 (예: 1600 Amphitheatre Pkwy)', 'Street address or building name (e.g. 1600 Amphitheatre Pkwy)', '住所や建物名（例：1600 Amphitheatre Pkwy）');
+  K('s5.addr.aria', '해외 주소 검색어', 'Overseas address search', '海外住所の検索語');
+  K('s5.addr.btn', '검색', 'Search', '検索');
+  K('s5.addr.hint', '도로명·건물명을 영문으로 넣어 주세요. 지도에 있는 주소를 찾아 칸에 채워 드려요.', 'Enter the street or building name in English. We\'ll find it on the map and fill in the fields.', '通り名・建物名を英語で入力してください。地図から住所を探して欄に入力します。');
+  K('s5.addr.hint2', '도로명·건물명을 영문으로 넣어 주세요. 지도에 있는 {country} 주소를 찾아 칸에 채워 드려요.', 'Enter the street or building name in English. We\'ll find the {country} address and fill in the fields.', '通り名・建物名を英語で入力してください。地図から{country}の住所を探して欄に入力します。');
+  K('s5.paste.label', '카톡이나 구글맵에서 복사한 영문 주소를 그대로 붙여넣으세요', 'Paste the English address you copied from a map or message', '地図やメッセージからコピーした住所をそのまま貼り付けてください');
+  K('s5.paste.ph', '예) 1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA', 'e.g. 1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA', '例）1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA');
+  K('s5.paste.btn', '칸에 채우기', 'Fill the fields', '欄に入力');
+  K('s5.from.title', '보내는 분 (신청자)', 'Sender (applicant)', '送り主（申込者）');
+  K('s5.from.name', '보내는 분 성함', 'Sender\'s name', '送り主のお名前');
+  K('s5.from.name.ph', '예) 김민수', 'e.g. Minsu Kim', '例）キム・ミンス');
+  K('s5.from.tel', '보내는 분 연락처', 'Sender\'s phone', '送り主の電話番号');
+  K('s5.from.tel.ph', '예) 010-1234-5678', 'e.g. 010-1234-5678', '例）010-1234-5678');
+  K('s5.to.title', '받는 분', 'Recipient', '受取人');
+  K('s5.to.name', '받는 분 영문 이름', 'Recipient\'s name in English', '受取人の氏名（英語）');
+  K('s5.to.name.ph', '예) KIM MINSU', 'e.g. KIM MINSU', '例）KIM MINSU');
+  K('s5.to.tel', '현지 연락처', 'Local phone number', '現地の電話番号');
+  K('s5.to.tel.ph', '번호만 (예: 650 555 1234)', 'Number only (e.g. 650 555 1234)', '番号のみ（例：650 555 1234）');
+  K('s5.cc.aria', '국가번호', 'Country code', '国番号');
+  K('s5.mail', '이메일', 'Email', 'メールアドレス');
+  K('s5.mail.ph', '예) name@example.com', 'e.g. name@example.com', '例）name@example.com');
+  K('s5.mail.hint', '세관 서류 확인 및 발송·배송 안내 메일 발송에 사용됩니다.', 'Used to confirm customs documents and to send shipping and delivery notices.', '通関書類の確認や発送・配送のご案内に使用します。');
+  K('s5.a1', '주소 1 (거리·번지)', 'Address 1 (street & number)', '住所1（通り・番地）');
+  K('s5.a2', '주소 2 (동·호수)', 'Address 2 (apt, suite)', '住所2（建物名・部屋番号）');
+  K('s5.city', '도시', 'City', '都市');
+  K('s5.state', '주 / 도', 'State / Province', '州・道');
+  K('s5.zip', '우편번호', 'Postal code', '郵便番号');
+  K('s5.req', '요청사항', 'Requests', 'ご要望');
+  K('s5.req.ph', '예) 파손 주의, 도착 전 연락, 선물 포장 등', 'e.g. fragile, call before delivery, gift wrap', '例）割れ物注意、配達前の連絡、ギフト包装など');
+  K('s5.required', '필수', 'required', '必須');
+  K('s5.privacy', '입력한 정보는 서버에 저장되지 않으며 창을 닫으면 즉시 삭제됩니다. 접수 내용은 카카오톡으로 보내실 때만 우체국에 전달돼요.', 'Your details are not saved on any server and are deleted as soon as you close this page. They reach us only when you send them via KakaoTalk or Instagram DM.', '入力内容はサーバーに保存されず、画面を閉じるとすぐに削除されます。受付内容はカカオトークまたはInstagram DMで送信した時だけ郵便局に届きます。');
+  K('s5.preview', '접수 내용 미리보기', 'Preview registration details', '受付内容のプレビュー');
+  K('s5.send', '접수 내용 복사하고 카카오톡 보내기', 'Copy details and send', '受付内容をコピーして送る');
+  K('s5.send.ask', '확인 요청 내용 복사하고 카카오톡 보내기', 'Copy the confirmation request and send', '確認依頼をコピーして送る');
+  K('s5.change', '변경', 'Change', '変更');
+  K('s5.needcheck', '확인 필요', 'Check needed', '要確認');
+  K('s5.priceref', '참고 {n}', 'Ref. {n}', '参考{n}');
+  K('s5.priceapprox', '약 {n}', 'About {n}', '約{n}');
+  K('s5.alert.ask', '우체국 확인이 필요한 접수예요', 'This registration needs a post office check', '郵便局の確認が必要な受付です');
+  K('s5.alert.askp', '이 내용은 <b>바로 접수되는 것이 아니라 확인 요청</b>이에요. 우체국에서 확인한 뒤 접수 여부와 요금이 정해져요.', 'This is a <b>request for confirmation, not an acceptance</b>. We check it, then decide whether it can ship and at what price.', 'これは<b>すぐの受付ではなく確認依頼</b>です。郵便局で確認したうえで受付可否と料金が決まります。');
+  K('s5.alert.warn', '접수 전에 확인할 사항이 있어요', 'Please check before shipping', '受付前の確認事項があります');
+  K('s5.alert.warnp', '아래 조건에 맞아야 접수돼요. 조건이 맞지 않으면 접수가 취소될 수 있어요.', 'It can be accepted only if the conditions below are met. Otherwise the registration may be cancelled.', '下の条件を満たす必要があります。満たさない場合は受付が取り消されることがあります。');
+  K('s5.extra.required', '현지 휴대폰 번호와 이메일이 꼭 필요해요', 'A local mobile number and email are required', '現地の携帯番号とメールアドレスが必要です');
+
+  /* 검사·안내 */
+  K('v.ko', '「{f}」에 한글이 있어요. 영문으로 적어 주세요.', '"{f}" contains Korean. Please use English letters.', '「{f}」に韓国語が入っています。英語で入力してください。');
+  K('v.f.name', '이름', 'name', '氏名');
+  K('v.f.a1', '주소', 'address', '住所');
+  K('v.f.a2', '주소 2', 'address 2', '住所2');
+  K('v.f.city', '도시', 'city', '都市');
+  K('v.f.state', '주·도', 'state/province', '州・道');
+  K('v.f.zip', '우편번호', 'postal code', '郵便番号');
+  K('v.f.tel', '연락처', 'phone', '電話番号');
+  K('v.f.mail', '이메일', 'email', 'メールアドレス');
+  K('v.len50', '{f}가 {len}자예요. EMS는 한 줄 50자를 넘으면 접수가 안 될 수 있어요. 두 줄로 나눠 주세요.', '{f} is {len} characters. EMS lines over 50 characters may not be accepted; please split it into two lines.', '{f}が{len}文字です。EMSは1行50文字を超えると受付できない場合があります。2行に分けてください。');
+  K('v.len35', '{f}가 {len}자예요. EMS 주소는 한 줄 35자까지라 두 줄로 나누는 게 좋아요.', '{f} is {len} characters. EMS allows 35 characters per line, so splitting it into two lines is better.', '{f}が{len}文字です。EMS住所は1行35文字までなので、2行に分けるのがおすすめです。');
+  K('v.miss', '아직 비어 있어요: {list}', 'Still empty: {list}', '未入力：{list}');
+  K('v.zipfmt', '우편번호가 이 나라 형식이 아니에요 — {hint}', 'The postal code doesn\'t match this country\'s format — {hint}', '郵便番号がこの国の形式と違います — {hint}');
+  K('v.zipfmt.default', '형식을 확인해 주세요', 'please check the format', '形式をご確認ください');
+  K('v.us', '미국 주는 2자리로 적어 주세요 (예: CA)', 'Use the 2-letter US state code (e.g. CA)', 'アメリカの州は2文字で入力してください（例：CA）');
+  K('v.tel', '연락처는 숫자와 - 만 넣어 주세요', 'Use digits and hyphens only for the phone number', '電話番号は数字とハイフンのみで入力してください');
+  K('v.mail', '이메일 주소 형식을 확인해 주세요', 'Please check the email address format', 'メールアドレスの形式をご確認ください');
+  K('v.from1', '보내는 분 성함·연락처를 넣어 주시면 접수 확인과 발송 안내가 빨라져요.', 'Adding the sender\'s name and phone helps us confirm and update you faster.', '送り主のお名前と電話番号を入れると、受付確認と発送のご案内が早くなります。');
+  K('v.from2', '보내는 분 성함을 넣어 주세요.', 'Please add the sender\'s name.', '送り主のお名前を入力してください。');
+  K('v.from3', '보내는 분 연락처를 넣어 주시면 발송 중 문제가 생겼을 때 바로 연락드릴 수 있어요.', 'Adding the sender\'s phone lets us reach you right away if there is a problem in transit.', '送り主の電話番号を入れると、発送中に問題が起きた時すぐにご連絡できます。');
+  K('v.ok', '필요한 항목이 다 들어갔어요. 아래 버튼을 누르면 접수 내용이 복사되고, 이어서 보내는 방법이 나와요.', 'All required fields are filled. Tap the button below to copy the details, then choose how to send them.', '必要な項目がすべて入力されました。下のボタンを押すと受付内容がコピーされ、送り方が表示されます。');
+  K('v.toast.miss', '아직 비어 있는 칸이 있어요: {list}', 'Some fields are still empty: {list}', '未入力の欄があります：{list}');
+  K('v.toast.no', '확인이 필요한 항목이 있어요', 'Some fields need checking', '確認が必要な項目があります');
+
+  /* 주소 검색 */
+  K('a.short', '주소를 3글자 이상 넣어 주세요.', 'Enter at least 3 characters.', '3文字以上入力してください。');
+  K('a.searching', '주소를 찾고 있어요…', 'Searching for the address…', '住所を検索しています…');
+  K('a.notfound', '{country} 주소를 찾지 못했어요. 도로명과 도시를 함께 넣거나, 한 줄 주소 붙여넣기를 써 주세요.', 'We couldn\'t find a {country} address. Add the city too, or use one-line address paste.', '{country}の住所が見つかりません。通り名と都市を一緒に入れるか、一行住所の貼り付けをお使いください。');
+  K('a.filled', '✔ 주소를 채웠어요. 동·호수만 확인해서 고쳐 주세요.', '✔ Address filled in. Please check the apt/suite number.', '✔ 住所を入力しました。建物名・部屋番号だけ確認してください。');
+  K('a.filled.toast', '주소를 채웠어요', 'Address filled in', '住所を入力しました');
+  K('a.err', '검색이 잠시 안 되고 있어요. 한 줄 주소 붙여넣기로도 접수할 수 있어요.', 'Search is temporarily unavailable. You can still register using one-line address paste.', '検索が一時的に使えません。一行住所の貼り付けでも受付できます。');
+  K('a.item', '주소', 'Address', '住所');
+  K('a.res.aria', '주소 검색 결과', 'Address search results', '住所検索結果');
+  K('p.short', '영문 주소를 붙여넣어 주세요', 'Please paste the English address', '英語の住所を貼り付けてください');
+  K('p.fail', '주소를 나누지 못했어요. 직접 적어 주세요', 'We couldn\'t split the address. Please enter it manually.', '住所を分割できませんでした。直接入力してください。');
+  K('p.ok', '칸을 나눠 채웠어요. 빠진 칸만 확인해 주세요', 'Fields filled in. Please check any empty ones.', '欄に分割して入力しました。空欄だけ確認してください。');
+
+  /* 복사 시트 */
+  K('sh.ok.title', '접수 내용이 복사되었습니다', 'Copied!', 'コピーしました！');
+  K('sh.ok.title.ask', '확인 요청 내용이 복사되었습니다', 'Request copied!', '確認依頼をコピーしました！');
+  K('sh.ok.desc', '카카오톡 채팅방 입력창에 붙여넣기 해 주세요!', 'Send it to us on Instagram DM (@kpost_yw) or KakaoTalk (ID: YW-post).', 'Instagram（@kpost_yw）のDM、またはカカオトーク（ID: YW-post）にお送りください。');
+  K('sh.ok.desc.ask', '우체국 확인이 필요한 접수예요. 카카오톡에 붙여넣어 확인을 요청해 주세요!', 'This one needs our confirmation. Send it on Instagram DM or KakaoTalk and we\'ll check it.', '郵便局の確認が必要な受付です。Instagram DMまたはカカオトークでお送りください。');
+  K('sh.manual.title', '접수 내용을 준비했어요', 'Your details are ready', '受付内容を準備しました');
+  K('sh.manual.title.ask', '확인 요청 내용을 준비했어요', 'Your request is ready', '確認依頼を準備しました');
+  K('sh.manual.desc', '아래 내용을 길게 눌러 복사한 뒤 보내 주세요.', 'Press and hold the text below to copy it, then send it to us.', '下の内容を長押ししてコピーしてからお送りください。');
+  K('sh.manual.desc.ask', '아래 내용을 길게 눌러 복사한 뒤 보내 확인을 요청해 주세요.', 'Press and hold the text below to copy it, then send it so we can check.', '下の内容を長押ししてコピーし、お送りください。');
+  K('sh.manual.warn', '자동 복사가 안 됐어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.', 'Automatic copy didn\'t work. Press and hold the text below, select all, and copy.', '自動コピーができませんでした。下の内容を長押しして全選択し、コピーしてください。');
+  K('sh.copy', '다시 복사하기', 'Copy again', 'もう一度コピー');
+  K('sh.close', '닫기', 'Close', '閉じる');
+  K('sh.kakao', '카카오톡 채팅 열기', 'Open KakaoTalk (ID: YW-post)', 'カカオトークを開く（ID: YW-post）');
+  K('sh.ig', 'Instagram DM 보내기', 'Open Instagram DM (@kpost_yw)', 'Instagram DMを開く（@kpost_yw）');
+  K('sh.step1', '아래 <b>Instagram DM</b>을 눌러요', 'Tap <b>Open Instagram DM</b> below', '下の<b>Instagram DM</b>を押します');
+  K('sh.step1.kr', '아래 <b>카카오톡 채팅 열기</b>를 눌러요', 'Tap <b>Open Instagram DM</b> below', '下の<b>Instagram DM</b>を押します');
+  K('sh.step2', '메시지 입력창을 길게 눌러 <b>붙여넣기</b>를 눌러요', 'Press and hold the message box and tap <b>Paste</b>', 'メッセージ欄を長押しして<b>ペースト</b>を押します');
+  K('sh.step3', '내용을 확인하고 보내기를 눌러요', 'Check the text and tap send', '内容を確認して送信します');
+  K('sh.altsend', '카카오톡이 없다면 인스타그램 @kpost_yw DM으로 보내 주세요.', 'No KakaoTalk? Send it to @kpost_yw on Instagram DM.', 'カカオトークがない場合はInstagram @kpost_yw のDMへお送りください。');
+  K('sh.altsend.kakao', '카카오톡(ID: YW-post)도 됩니다.', 'KakaoTalk (ID: YW-post) works too.', 'カカオトーク（ID: YW-post）でも受け付けます。');
+
+  /* 토스트 */
+  K('t.quoteCopied', '견적을 복사했어요', 'Quote copied', '見積をコピーしました');
+  K('t.quoteFail', '복사가 안 됐어요. 견적을 직접 선택해 복사해 주세요', 'Copy failed. Please select the quote and copy it.', 'コピーできませんでした。見積を選択してコピーしてください。');
+  K('t.copying', '접수 내용 복사 중…', 'Copying…', 'コピー中…');
+  K('t.copyOk', '접수 내용을 복사했어요. 이어서 보내 주세요', 'Copied. Now send it to us.', 'コピーしました。続けてお送りください。');
+  K('t.copyFail', '복사가 안 됐어요. 위 내용을 길게 눌러 직접 복사해 주세요', 'Copy failed. Press and hold the text to copy it.', 'コピーできませんでした。上の内容を長押ししてコピーしてください。');
+
+  /* 상태 이름 */
+  K('st.주State', '주 State', 'State', '州');
+  K('st.주Province', '주 Province', 'Province', '州（プロビンス）');
+  K('st.도도부현', '도도부현', 'Prefecture', '都道府県');
+  K('st.성·시', '성·시', 'Province / City', '省・市');
+  K('st.지역(구)', '지역(구)', 'District', '地域（区）');
+  K('st.시·현', '시·현', 'City / County', '市・県');
+  K('st.도시·카운티', '도시·카운티', 'City / County', '市・カウンティ');
+  K('st.주/도', '주 / 도', 'State / Province', '州・道');
+
+  /* 접수 내용(복사문) — 5단계 */
+  K('cs.title', '[정읍영원우체국 해외배송 사전접수]', '[Jeongeup Yeongwon Post Office — International shipping registration]', '【チョンウプ・ヨンウォン郵便局 海外発送 受付】');
+  K('cs.title.ask', '[정읍영원우체국 해외배송 확인요청]', '[Jeongeup Yeongwon Post Office — Shipping confirmation request]', '【チョンウプ・ヨンウォン郵便局 発送確認依頼】');
+  K('cs.country', '📍 도착 국가', '📍 Destination country', '📍 到着国');
+  K('cs.method', '🚚 운송 방법', '🚚 Service', '🚚 発送方法');
+  K('cs.ask', '[우체국 확인 필요]', '[needs post office check]', '［郵便局の確認が必要］');
+  K('cs.askline', '⚠️ 바로 접수가 아니에요 — 우체국 확인 후 접수돼요.', '⚠️ This is not an acceptance yet — we will confirm and then register it.', '⚠️ すぐの受付ではありません — 郵便局の確認後に受付となります。');
+  K('cs.reason', '   확인 사유: ', '   Reason: ', '   確認理由：');
+  K('cs.warnline', '⚠️ 접수 전 확인: ', '⚠️ Check before shipping: ', '⚠️ 受付前の確認：');
+  K('cs.box', '📦', '📦', '📦');
+  K('cs.items', '🛍 보낼 물건', '🛍 Items', '🛍 送る品物');
+  K('cs.from', '👤 보내는 분', '👤 Sender', '👤 送り主');
+  K('cs.to', '👤 받는 분', '👤 Recipient', '👤 受取人');
+  K('cs.name', '이름 Name', 'Name', '氏名');
+  K('cs.tel', '연락처 Mobile', 'Phone', '電話番号');
+  K('cs.country2', '국가 Country', 'Country', '国');
+  K('cs.zip', '우편번호 ZipCode', 'Postal code', '郵便番号');
+  K('cs.addr', '주소 Detail', 'Address', '住所');
+  K('cs.city', '도시 City', 'City', '都市');
+  K('cs.state', '주 State', 'State / Province', '州・道');
+  K('cs.mail', '이메일 Email', 'Email', 'メールアドレス');
+  K('cs.req', '요청사항', 'Requests', 'ご要望');
+  K('cs.privacy', '🔒 이 내용은 화면에서만 만들어졌어요. 보내실 때만 우체국에 전달돼요.', '🔒 This text was created on this screen only. It reaches us only when you send it.', '🔒 この内容は画面内でのみ作成されました。送信した時だけ郵便局に届きます。');
+  K('cs.foot', '표시 요금은 인터넷우체국 사전접수 기준 예상 금액이에요. 접수할 때 확정돼요.', 'Prices are estimates based on Korea Post online pre-registration and are confirmed at acceptance.', '表示料金はインターネット郵便局の事前受付基準の目安です。受付時に確定します。');
+  K('cs.foot.ask', '[우체국 확인 필요] 표시된 방법은 요금이 참고용이고, 확인 후에 접수돼요.', 'For the services marked [needs post office check], the price is for reference and registration follows our confirmation.', '［郵便局の確認が必要］の方法は参考料金で、確認後に受付となります。');
+  K('cs.sea', '선편', 'sea', '船便');
+  K('cs.counter', '창구', 'counter', '窓口');
+  K('cs.pre', '사전접수', 'pre-registration', '事前受付');
+
+  /* 4단계 견적 복사문 */
+  K('qs.title', '[정읍영원우체국 해외배송 견적]', '[Jeongeup Yeongwon Post Office — Shipping quote]', '【チョンウプ・ヨンウォン郵便局 海外発送 見積】');
+  K('qs.box', ' 상자 ', ' ', ' ');
+  K('qs.own', '직접 포장', 'own packaging', '自分で梱包');
+
+  /* ---------- 나라 이름 ---------- */
+  var CNC = {};
+  var ENDN = null, JADN = null;
+  try { ENDN = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { }
+  try { JADN = new Intl.DisplayNames(['ja'], { type: 'region' }); } catch (e) { }
+  /* 일본어에서 더 익숙한 짧은 이름 */
+  var JA_FIX = {
+    US: 'アメリカ', GB: 'イギリス', KR: '韓国', KP: '北朝鮮', CN: '中国', TW: '台湾', HK: '香港', MO: 'マカオ',
+    JP: '日本', VN: 'ベトナム', TH: 'タイ', PH: 'フィリピン', ID: 'インドネシア', IN: 'インド', MY: 'マレーシア',
+    SG: 'シンガポール', AU: 'オーストラリア', NZ: 'ニュージーランド', CA: 'カナダ', DE: 'ドイツ', FR: 'フランス',
+    ES: 'スペイン', IT: 'イタリア', NL: 'オランダ', RU: 'ロシア', BR: 'ブラジル', MX: 'メキシコ', TR: 'トルコ',
+    SA: 'サウジアラビア', AE: 'アラブ首長国連邦', QA: 'カタール', KW: 'クウェート', OM: 'オマーン', JO: 'ヨルダン',
+    IL: 'イスラエル', EG: 'エジプト', MA: 'モロッコ', ZA: '南アフリカ', KE: 'ケニア', PE: 'ペルー', CL: 'チリ',
+    AR: 'アルゼンチン', CO: 'コロンビア', EC: 'エクアドル', PA: 'パナマ', CR: 'コスタリカ', DO: 'ドミニカ共和国',
+    MN: 'モンゴル', KH: 'カンボジア', LA: 'ラオス', MM: 'ミャンマー', NP: 'ネパール', BD: 'バングラデシュ',
+    PK: 'パキスタン', LK: 'スリランカ', UZ: 'ウズベキスタン', KZ: 'カザフスタン', UA: 'ウクライナ', PL: 'ポーランド',
+    SE: 'スウェーデン', NO: 'ノルウェー', DK: 'デンマーク', FI: 'フィンランド', IE: 'アイルランド', AT: 'オーストリア',
+    BE: 'ベルギー', CH: 'スイス', PT: 'ポルトガル', GR: 'ギリシャ', CZ: 'チェコ', HU: 'ハンガリー', RO: 'ルーマニア',
+    BG: 'ブルガリア', HR: 'クロアチア', SK: 'スロバキア', SI: 'スロベニア', EE: 'エストニア', LV: 'ラトビア',
+    LT: 'リトアニア', LU: 'ルクセンブルク', IS: 'アイスランド', RS: 'セルビア', BA: 'ボスニア・ヘルツェゴビナ',
+    MK: '北マケドニア', AL: 'アルバニア', MD: 'モルドバ', BY: 'ベラルーシ', GE: 'ジョージア', AM: 'アルメニア',
+    AZ: 'アゼルバイジャン', CY: 'キプロス', MU: 'モーリシャス', MG: 'マダガスカル', NG: 'ナイジェリア', GH: 'ガーナ',
+    SN: 'セネガル', TZ: 'タンザニア', UG: 'ウガンダ', ET: 'エチオピア', GU: 'グアム', MP: 'サイパン',
+    PR: 'プエルトリコ', NC: 'ニューカレドニア', PF: 'フランス領ポリネシア'
+  };
+  function cn(name) {
+    if (lang === 'kr') return name;
+    var key = lang + '|' + name;
+    if (CNC[key]) return CNC[key];
+    var iso = (typeof ISO !== 'undefined' && ISO[name]) || '';
+    var out = '';
+    try {
+      if (lang === 'en' && ENDN && iso) out = ENDN.of(iso) || '';
+      if (lang === 'ja' && iso && JA_FIX[iso]) out = JA_FIX[iso];
+      if (lang === 'ja' && !out && JADN && iso) out = JADN.of(iso) || '';
+    } catch (e) { }
+    if (!out && lang === 'ja' && ENDN && iso) { try { out = ENDN.of(iso) || ''; } catch (e) { } }
+    if (!out) out = name;
+    CNC[key] = out;
+    return out;
+  }
+  function cnSearch(name) {
+    var iso = (typeof ISO !== 'undefined' && ISO[name]) || '';
+    var en = '', ja = '';
+    try { if (ENDN && iso) en = ENDN.of(iso) || ''; } catch (e) { }
+    ja = JA_FIX[iso] || '';
+    try { if (!ja && JADN && iso) ja = JADN.of(iso) || ''; } catch (e) { }
+    return { ko: name, en: en, ja: ja, iso: iso };
+  }
+
+  /* ---------- 품목·상자 이름 ---------- */
+  var ITEMX = {
+    gen: { en: ['Clothes · Books · Goods', ''], ja: ['衣類・本・雑貨', ''] },
+    cos: { en: ['Cosmetics', ''], ja: ['化粧品', ''] },
+    food: { en: ['Snacks · Ramen · Seaweed', 'Processed food'], ja: ['お菓子・ラーメン・海苔', '加工食品'] },
+    kim: { en: ['Kimchi', ''], ja: ['キムチ', ''] },
+    liq: { en: ['Soy sauce · Fish sauce · Oil', 'Liquid'], ja: ['醤油・魚醤・油', '液体'] },
+    sup: { en: ['Supplements · Red ginseng', ''], ja: ['サプリ・紅参', ''] },
+    med: { en: ['Medicine', 'Pharmaceuticals · Herbal'], ja: ['薬', '医薬品・漢方薬'] },
+    dev: { en: ['Electronics', 'Battery'], ja: ['電子機器', 'バッテリー'] },
+    fla: { en: ['Perfume · Spray', ''], ja: ['香水・スプレー', ''] }
+  };
+  function item(id) {
+    if (lang === 'kr') return null;
+    var x = ITEMX[id];
+    return x ? { name: x[lang][0], sub: x[lang][1] } : null;
+  }
+
+  var BOXX = {
+    b1: { en: ['Box 1', 'About 2–3 books'], ja: ['1号', '本2〜3冊程度'] },
+    b2: { en: ['Box 2', 'About 4–6 mugs'], ja: ['2号', 'マグカップ4〜6個程度'] },
+    b3: { en: ['Box 3', 'One sneaker box fits'], ja: ['3号', 'スニーカーの箱1個がぴったり'] },
+    b4: { en: ['Box 4', 'About one rice cooker'], ja: ['4号', '炊飯器1台程度'] },
+    b5: { en: ['Box 5', 'About a small microwave'], ja: ['5号', '小型電子レンジ程度'] },
+    bL: { en: ['Large box (EMS L)', 'About 3–4 winter padded coats'], ja: ['大きい箱（EMS L）', '冬のダウン3〜4着程度'] },
+    own: { en: ['I\'ll use my own box', 'Enter width, length and height'], ja: ['自分の箱で送る', '幅・奥行・高さを入力してください'] }
+  };
+  function box(id) {
+    if (lang === 'kr') return null;
+    var x = BOXX[id];
+    return x ? { name: x[lang][0], obj: x[lang][1] } : null;
+  }
+
+  /* 품목 검색용 낱말 (DICT 147개 품목 + 영어·일본어) */
+  var ITEM_WORDS = {
+    gen: ['clothes clothing shirt t-shirt pants jeans dress coat shoes sneakers bag wallet book books notebook toy toys doll goods stationery pencil umbrella glasses sunglasses accessories jewelry ring necklace wig', '衣類 服 シャツ ズボン 靴 スニーカー かばん 財布 本 ノート おもちゃ ぬいぐるみ 雑貨 文房具 傘 めがね サングラス アクセサリー 指輪 かつら'],
+    cos: ['cosmetics skincare cream lotion serum ampoule toner mask sheet makeup lipstick foundation cushion shampoo body wash cleanser sunscreen nail manicure perfume-free', '化粧品 スキンケア クリーム ローション 美容液 化粧水 マスク パック リップ ファンデーション クッション シャンプー ボディソープ 洗顔 日焼け止め ネイル マニキュア'],
+    food: ['snack snacks ramen noodles instant noodles seaweed laver gim cookie cookies chocolate candy jelly processed food sauce soy sauce oil seasoning spice powder dried fish tea coffee ginseng candy', 'お菓子 スナック ラーメン インスタント 海苔 のり クッキー チョコ 飴 ゼリー 加工食品 ソース 醤油 油 調味料 粉 干物 お茶 コーヒー'],
+    kim: ['kimchi kimch', 'キムチ'],
+    liq: ['liquid liquids sauce soy sauce sesame oil fish sauce vinegar syrup drink beverage', '液体 ソース 醤油 ごま油 魚醤 酢 シロップ 飲み物'],
+    sup: ['supplement supplements vitamin vitamins red ginseng health food omega collagen', 'サプリ サプリメント ビタミン 紅参 健康食品 オメガ コラーゲン'],
+    med: ['medicine medicines medication pill pills drug drugs herbal oriental medicine prescription', '薬 医薬品 漢方 漢方薬 処方'],
+    dev: ['electronics electronic battery batteries laptop phone smartphone tablet ipad airpods earbuds charger camera game console speaker watch smartwatch vacuum', '電子機器 家電 バッテリー 電池 ノートパソコン スマホ 携帯 タブレット イヤホン 充電器 カメラ ゲーム機 スピーカー 時計 掃除機'],
+    fla: ['perfume fragrance spray aerosol hairspray deodorant cologne', '香水 フレグランス スプレー エアロゾル ヘアスプレー デオドラント']
+  };
+
+  /* ---------- 제한 사유 번역 ---------- */
+  var SUBJ = {
+    '(UPU 회람 2019-70)리튭배터리': ['lithium batteries (UPU circular 2019-70)', 'リチウム電池（UPU回章2019-70）'],
+    '(chemicals ,화장품, 의약품, 여권, 액체류, 쥬얼리': ['chemicals, cosmetics, medicines, passports, liquids and jewellery', '化学品・化粧品・医薬品・パスポート・液体類・ジュエリー'],
+    '(화장품-수입면허요망)': ['cosmetics — import licence required', '化粧品 — 輸入許可が必要'],
+    '- 알코올 및 알콜음료': ['alcohol and alcoholic drinks', 'アルコールおよびアルコール飲料'],
+    '1. 화장품': ['cosmetics', '化粧品'],
+    '1. 화장품 - 발송금지': ['cosmetics — shipping prohibited', '化粧品 — 発送禁止'],
+    '<금지품목> 배터리': ['batteries', '電池'],
+    '<금지품목> 배터리 종류': ['all types of batteries', 'すべての種類の電池'],
+    '…되거나 폐기됨(한약 등은 자체폐기 / 리튬배터리, 액체 또는 에어로졸(aerosols)을 포함한 국제우편물 배달…': ['returned or disposed of (herbal medicines disposed of locally; international mail containing lithium batteries, liquids or aerosols cannot be delivered…)', '返送または廃棄（漢方薬などは現地で廃棄／リチウム電池・液体・エアロゾルを含む国際郵便物は配達不可…）'],
+    '…됨(한약 등은 자체폐기 / 리튬배터리, 액체 또는 에어로졸(aerosols)을 포함한 국제우편물 배달 불가(UPU회…': ['returned or disposed of (herbal medicines disposed of locally; international mail with lithium batteries, liquids or aerosols cannot be delivered (UPU circular…', '返送または廃棄（漢方薬などは現地で廃棄／リチウム電池・液体・エアロゾルを含む国際郵便物は配達不可（UPU回章…'],
+    '…발생 장치 목록>에 등재되어 있는 전자 발생 장치(휴대폰, 스마트폰, 라디오 등)를 포함하고 있으며 개인 주소지로…': ['electronic generating devices on the list (mobile phones, smartphones, radios, etc.) sent to private addresses…', 'リストに載っている電子発生装置（携帯電話・スマートフォン・ラジオなど）を個人宅宛に送ることは…'],
+    '개인용 음식물은 30kg 미만만 발송 가능': ['personal food items under 30 kg only', '個人用の食品は30kg未満のみ発送可能'],
+    '대부분의 음식물은 통관불허': ['most food is not cleared by customs', 'ほとんどの食品は通関不可'],
+    '리튬 배터리': ['lithium batteries', 'リチウム電池'],
+    '리튬 베터리': ['lithium batteries', 'リチウム電池'],
+    '리튬밧데리': ['lithium batteries', 'リチウム電池'],
+    '리튬배터리': ['lithium batteries', 'リチウム電池'],
+    '모든 개인에게 발송되는 의약품은 접수금지': ['medicines sent to individuals are not accepted', '個人宛の医薬品は受付禁止'],
+    '모바일핸드폰': ['mobile phones', '携帯電話'],
+    '발송금지 : 중고 전자제품': ['used electronics', '中古の電子機器'],
+    '발송금지 품목: 배터리': ['batteries', '電池'],
+    '발송불가항목 : 휴대전화': ['mobile phones', '携帯電話'],
+    '배터리': ['batteries', '電池'],
+    '분말 및 액체가 포함된 우편물': ['mail containing powders or liquids', '粉末や液体を含む郵便物'],
+    '새제품의 경우에도 휴대전화': ['mobile phones, even when new', '新品でも携帯電話'],
+    '손상 또는 분실로 접수되는 리튬밧데리': ['lithium batteries accepted at the sender\'s risk', '破損・紛失の危険負担で受け付けるリチウム電池'],
+    '식품': ['food', '食品'],
+    '식품(캔제외)': ['food (except canned)', '食品（缶を除く）'],
+    '식품류': ['food products', '食品類'],
+    '알코올성 음료': ['alcoholic drinks', 'アルコール飲料'],
+    '알콜성 음료': ['alcoholic drinks', 'アルコール飲料'],
+    '액체(LIQUIDS)': ['liquids', '液体'],
+    '액체류(화장품, 한약 등) 접수불가': ['liquids (cosmetics, herbal medicines, etc.) are not accepted', '液体類（化粧品・漢方薬など）は受付不可'],
+    '액체를 포함한 우편물 발송 금지': ['mail containing liquids is prohibited', '液体を含む郵便物は発送禁止'],
+    '약(모든 종류의 의약품)': ['medicines (all kinds)', '薬（すべての種類の医薬品）'],
+    '약(의약품)': ['medicines', '薬（医薬品）'],
+    '약품': ['medicines', '薬品'],
+    '약품(조제약포함)': ['medicines (including prescriptions)', '薬品（処方薬を含む）'],
+    '에어로졸': ['aerosols', 'エアロゾル'],
+    '원래의 포장에서 분리된 의약품': ['medicines removed from their original packaging', '元の包装から出した医薬品'],
+    '음료': ['drinks', '飲み物'],
+    '음료(USD 10미만 허용)': ['drinks (under USD 10 allowed)', '飲み物（10USD未満のみ可）'],
+    '음료수(Door to Airport, 수입허가서 필요)': ['drinks (door-to-airport; import licence required)', '飲み物（Door to Airport、輸入許可書が必要）'],
+    '음식': ['food', '食べ物'],
+    '음식물': ['food', '食品'],
+    '음식물(10kg 이하(유통기한/제조일자/원산지))': ['food up to 10 kg (with expiry date, manufacture date and origin)', '食品10kg以下（賞味期限・製造日・原産地の表示が必要）'],
+    '음식물(10kg 이하, USD 110미만)': ['food up to 10 kg and under USD 110', '食品10kg以下・110USD未満'],
+    '음식물(10kg미만)': ['food under 10 kg', '食品10kg未満'],
+    '음식물(USD 110미만, 10kg미만 허용)': ['food under USD 110 and under 10 kg', '食品110USD未満・10kg未満'],
+    '음식물(농업·수산 관리청까지 통보, 조사)': ['food (reported to and inspected by the agriculture and fisheries authority)', '食品（農林水産当局への通報・検査の対象）'],
+    '음식물(라면, 통조림 포함)은 반송됨': ['food (including ramen and canned goods) is returned', '食品（ラーメン・缶詰を含む）は返送'],
+    '음식물(라면류 포함)': ['food (including ramen)', '食品（ラーメン類を含む）'],
+    '음식물(캔 제외)': ['food (except canned)', '食品（缶を除く）'],
+    '음식물(통조림은 소량 가능)': ['food (a small amount of canned food is allowed)', '食品（缶詰は少量のみ可）'],
+    '음식물(한약 등)과 담배 등은 세관에서 통지없이 폐기': ['food (herbal medicines, etc.) and tobacco are disposed of by customs without notice', '食品（漢方薬など）やたばこは税関で通知なく廃棄'],
+    '음식물(한약)은 반송되거나 폐기': ['food (herbal medicines) is returned or disposed of', '食品（漢方薬）は返送または廃棄'],
+    '음식물(한약)은 반송되거나 폐기됨': ['food (herbal medicines) is returned or disposed of', '食品（漢方薬）は返送または廃棄'],
+    '음식물은 반송되거나 폐기됨(한약 등은 자체폐기 / 리튬배터리, …': ['food is returned or disposed of (herbal medicines disposed of locally; lithium batteries, …', '食品は返送または廃棄（漢方薬などは現地廃棄／リチウム電池、…'],
+    '음식물은 반송되거나 폐기됨(한약 등은 자체폐기 / 리튬배터리, 액체 또는 에어로졸(aerosols)을 포함한 국…': ['food is returned or disposed of (herbal medicines disposed of locally; international mail containing lithium batteries, liquids or aerosols…', '食品は返送または廃棄（漢方薬などは現地廃棄／リチウム電池・液体・エアロゾルを含む国際郵便物…'],
+    '음식물은 반송되거나 폐기됨(한약 등은 자체폐기 / 리튬배터리, 액체 또는 에어로졸(aer…': ['food is returned or disposed of (herbal medicines disposed of locally; lithium batteries, liquids or aerosols…', '食品は返送または廃棄（漢方薬などは現地廃棄／リチウム電池・液体・エアロゾル…'],
+    '음식물은 주로 반송됨(원산지/유통기한이 표시된 가공식품만 소량 …': ['food is usually returned (only a small amount of processed food showing origin and expiry…)', '食品は主に返送（原産地・賞味期限が表示された加工食品のみ少量…'],
+    '음식품': ['food', '食品'],
+    '의약품': ['medicines', '医薬品'],
+    '의약품 및 식품(공공보건부 승인)': ['medicines and food (Ministry of Public Health approval)', '医薬品および食品（公衆保健省の承認）'],
+    '의약품 반입 금지(반입 시 반송처리). 단': ['medicines are prohibited (returned if sent); however', '医薬品の持ち込み禁止（持ち込むと返送）。ただし'],
+    '의약품(미등록된 약들은 당국의 수입허가)': ['medicines (unregistered drugs need the authority\'s import licence)', '医薬品（未登録の薬は当局の輸入許可が必要）'],
+    '의약품(양약, 한약 등)': ['medicines (Western and herbal)', '医薬品（洋薬・漢方薬など）'],
+    '의약품(양약, 한약, 영양제 등)': ['medicines (Western, herbal, supplements, etc.)', '医薬品（洋薬・漢方薬・サプリなど）'],
+    '의약품(처방전)': ['medicines (prescription)', '医薬品（処方箋）'],
+    '의약품(한약, 양약, 영양제등)': ['medicines (herbal, Western, supplements, etc.)', '医薬品（漢方薬・洋薬・サプリなど）'],
+    '의약품(한약, 양약, 영양제등)은 관련정부기관의 검역 필요': ['medicines (herbal, Western, supplements, etc.) require quarantine clearance by the relevant authority', '医薬品（漢方薬・洋薬・サプリなど）は関係機関の検疫が必要'],
+    '의약품은 개인만 가능(처방전 필요, 보건부허가)': ['medicines for personal use only (prescription and health ministry approval required)', '医薬品は個人のみ可（処方箋・保健省の許可が必要）'],
+    '의약품은 인증된 회사만 수입가능 하며': ['medicines can be imported only by certified companies;', '医薬品は認証企業のみ輸入可能であり、'],
+    '의약품은 폐기': ['medicines are disposed of', '医薬品は廃棄'],
+    '인화성 액체 등 금제품 발송금지': ['flammable liquids and other prohibited items cannot be shipped', '引火性液体などの禁制品は発送禁止'],
+    '전기전자제품': ['electrical and electronic goods', '電気電子製品'],
+    '전자제품': ['electronics', '電子機器'],
+    '전자제품 및 UPU 공통': ['electronics and the UPU common prohibited items', '電子機器およびUPU共通の禁制品'],
+    '전자제품(분실위험 높음)': ['electronics (high risk of loss)', '電子機器（紛失の危険が高い）'],
+    '전화기(휴대폰, 인터넷전화기 등)': ['telephones (mobile phones, VoIP phones, etc.)', '電話機（携帯電話・インターネット電話など）'],
+    '조미료': ['seasonings', '調味料'],
+    '조제약(원산지 발행 처방전)': ['prescription medicines (prescription issued in the country of origin)', '処方薬（原産国発行の処方箋）'],
+    '진공포장 되지 않은 음식물': ['food that is not vacuum-packed', '真空包装でない食品'],
+    '진공포장되지 않은 음식물': ['food that is not vacuum-packed', '真空包装でない食品'],
+    '처방약품': ['prescription medicines', '処方薬品'],
+    '처방전 없는 약품': ['medicines without a prescription', '処方箋のない薬品'],
+    '청량음료(Soft Drink)는 보건허가 필요': ['soft drinks (health permit required)', '清涼飲料（保健許可が必要）'],
+    '캔 이외의 음식물': ['food other than canned', '缶以外の食品'],
+    '캔음식(BONAFIDE만 4kg)': ['canned food (BONAFIDE only, up to 4 kg)', '缶詰食品（BONAFIDEのみ4kg）'],
+    '캔음식물(식 / 물성)': ['canned food (food / physical properties)', '缶詰食品（食品／物性）'],
+    '콜럼비아 핸드폰 접수 중지': ['mobile phones suspended', '携帯電話の受付停止'],
+    '핸드폰': ['mobile phones', '携帯電話'],
+    '핸드폰 접수 금지': ['mobile phones are not accepted', '携帯電話は受付禁止'],
+    '향수': ['perfume', '香水'],
+    '향수 또는 크림': ['perfume or cream', '香水またはクリーム'],
+    '향수는 5병까지만 가능': ['perfume up to 5 bottles', '香水は5本まで'],
+    '화장품': ['cosmetics', '化粧品'],
+    '화장품(cosmetic products)': ['cosmetics', '化粧品'],
+    '화장품(통관확인)': ['cosmetics (customs clearance required)', '化粧品（通関確認が必要）'],
+    '화장품(화주가 수입허가서와 약품취급 허가서 제출)': ['cosmetics (the shipper must submit an import licence and a drug-handling permit)', '化粧品（荷主が輸入許可書と薬品取扱許可書を提出）'],
+    '화장품은 성분 및 제품설명이 독일어로 기재 되어있지 않은 경우 …': ['cosmetics whose ingredients and product description are not written in German…', '成分・製品説明がドイツ語で記載されていない化粧品…'],
+    '휴대전화': ['mobile phones', '携帯電話'],
+    '휴대전화 및 가전제품': ['mobile phones and home appliances', '携帯電話および家電製品'],
+    '휴대전화 발송 금지': ['mobile phones are prohibited', '携帯電話は発送禁止'],
+    '휴대폰': ['mobile phones', '携帯電話']
+  };
+
+  /* ---------- 문장 규칙 (앞에서부터 차례로 소비) ---------- */
+  var RULES = [];
+  function R(re, en, ja) { RULES.push({ re: re, en: en, ja: ja }); }
+  function fill(s, m) {
+    return String(s).replace(/\$(\d)/g, function (_, i) { return m[+i] == null ? '' : m[+i]; });
+  }
+  var TAIL_NO = ' 그래서 이 방법으로는 보낼 수 없어요.';
+  var TAIL_ASK = ' 보낼 수 있는지 우체국에서 확인해 드려요.';
+
+  /* 나라 제한 라벨: "<나라> 금지품목: <사유>" — SUBJ 사전에서 가장 긴 접두어를 찾아 바꾼다(trPart에서 처리) */
+  var SUBJ_KEYS = Object.keys(SUBJ).sort(function (a, b) { return b.length - a.length; });
+  function labelText(m, lg) {
+    var nat = cn(m[1]);
+    var kind = m[2] === '금지품목' ? (lg === 'en' ? 'prohibited items' : '禁止品目')
+      : m[2] === '제한품목' ? (lg === 'en' ? 'restricted items' : '制限品目')
+        : (lg === 'en' ? 'partly prohibited' : '一部禁止');
+    var subj = m[3].replace(/[.\s]+$/, '');
+    var tx = SUBJ[subj];
+    var s = tx ? tx[lg === 'en' ? 0 : 1] : subj;
+    return (nat + (lg === 'en' ? ' — ' + kind + ': ' + s : ' — ' + kind + '：' + s)) + (lg === 'en' ? '.' : '。');
+  }
+  /* 서비스 이름 (한국어 원문 → 현재 언어) */
+  function sv(k, lg) {
+    var en = { 'EMS': 'EMS', '소포': 'parcel', '항공소포': 'air parcel', '선편': 'sea mail', 'EMS 프리미엄': 'EMS Premium' };
+    var ja = { 'EMS': 'EMS', '소포': '小包', '항공소포': '航空小包', '선편': '船便', 'EMS 프리미엄': 'EMSプレミアム' };
+    return (lg === 'en' ? en[k] : ja[k]) || k;
+  }
+
+  /* 꼬리 문장 */
+  R(/^그래서 이 방법으로는 보낼 수 없어요\.\s*/, 'That is why this service can\'t be used.', 'そのため、この方法では送れません。');
+  R(/^보낼 수 있는지 우체국에서 확인해 드려요\.\s*/, 'We\'ll check with the post office whether it can be shipped.', '送れるかどうか郵便局で確認します。');
+
+  /* 나라별 김치 전면 중지 */
+  R(/^(.+?)(?:은|는) 김치 접수가 전면 중지돼 있어요\.\s*/, function (m) {
+    return cn(m[1]) + ': kimchi is not accepted at all.';
+  }, function (m) {
+    return cn(m[1]) + 'はキムチの受付を全面的に停止しています。';
+  });
+
+  /* 접수 중지·미취급 */
+  R(/^이 나라는 EMS 프리미엄으로도 배터리 든 제품을 받지 않아요\. 우체국에 문의해 주세요\.\s*/, 'This country does not accept battery-powered products even by EMS Premium. Please ask us first.', 'この国はEMSプレミアムでもバッテリー入り製品を受け付けません。お問い合わせください。');
+  R(/^지금은 이 나라로 (.+?) 접수가 중지돼 있어요\.\s*/, function (m) {
+    return sv(m[1], 'en') + ' is currently suspended for this country.';
+  }, function (m) {
+    return '現在この国への' + sv(m[1], 'ja') + 'の受付を停止しています。';
+  });
+  R(/^이 나라는 (.+?)[을를] 받지 않아요\.\s*/, function (m) {
+    return 'This country does not accept ' + sv(m[1], 'en') + '.';
+  }, function (m) {
+    return 'この国は' + sv(m[1], 'ja') + 'を取り扱っていません。';
+  });
+
+  /* 세부 조건 문의 */
+  R(/^EMS를 보낼 수 있는 나라지만 세부 조건은 카카오톡으로 확인해 드려요\.\s*/, 'EMS is available here, but the details need checking — message us on Instagram DM (@kpost_yw).', 'EMSは送れますが、詳細はInstagram DM（@kpost_yw）でご確認ください。');
+  R(/^항공소포를 보낼 수 있는 나라지만 세부 조건은 카카오톡으로 확인해 드려요\.\s*/, 'Air parcel is available here, but the details need checking — message us on Instagram DM (@kpost_yw).', '航空小包は送れますが、詳細はInstagram DM（@kpost_yw）でご確認ください。');
+  R(/^선편을 보낼 수 있는 나라지만 세부 조건은 카카오톡으로 확인해 드려요\.\s*/, 'Sea mail is available here, but the details need checking — message us on Instagram DM (@kpost_yw).', '船便は送れますが、詳細はInstagram DM（@kpost_yw）でご確認ください。');
+  R(/^이 나라의 EMS 프리미엄 요금은 카카오톡으로 확인해 드려요\.\s*/, 'We\'ll confirm the EMS Premium rate for this country — message us on Instagram DM (@kpost_yw).', 'この国のEMSプレミアム料金はInstagram DM（@kpost_yw）でご確認ください。');
+  R(/^30kg을 넘는 EMS 프리미엄은 카카오톡으로 문의해 주세요\.\s*/, 'For EMS Premium over 30 kg, please message us on Instagram DM (@kpost_yw).', '30kgを超えるEMSプレミアムはInstagram DM（@kpost_yw）でお問い合わせください。');
+  R(/^EMS를 보낼 수 있는 나라지만 세부 조건은 카카오톡으로 확인해 드려요\.\s*/, 'EMS is available, but the details need checking.', 'EMSは送れますが、詳細な条件の確認が必要です。');
+
+  /* 무게·크기 한도 */
+  R(/^요금 적용 무게 ([\d.]+)kg이 이 나라 (EMS 프리미엄|EMS|소포) 한도 (\d+(?:\.\d+)?)kg을 넘어요\.\s*/, function (m) {
+    return 'The chargeable weight of ' + m[1] + ' kg exceeds this country\'s ' + sv(m[2], 'en') + ' limit of ' + m[3] + ' kg.';
+  }, function (m) {
+    return '料金適用重量' + m[1] + 'kgがこの国の' + sv(m[2], 'ja') + '上限' + m[3] + 'kgを超えています。';
+  });
+  R(/^무게 ([\d.]+)kg이 이 나라 소포 한도 (\d+(?:\.\d+)?)kg을 넘어요\.\s*/, function (m) {
+    return 'The weight of ' + m[1] + ' kg exceeds this country\'s parcel limit of ' + m[2] + ' kg.';
+  }, function (m) {
+    return '重量' + m[1] + 'kgがこの国の小包上限' + m[2] + 'kgを超えています。';
+  });
+  R(/^가장 긴 변 (\d+)cm가 한도 (\d+)cm를 넘어요(?:\((EMS|소포|EMS 프리미엄) 기준\))?\.\s*/, function (m) {
+    return 'The longest side (' + m[1] + ' cm) exceeds the limit of ' + m[2] + ' cm' + (m[3] ? ' (' + sv(m[3], 'en') + ')' : '') + '.';
+  }, function (m) {
+    return '最長辺' + m[1] + 'cmが上限' + m[2] + 'cmを超えています' + (m[3] ? '（' + sv(m[3], 'ja') + '基準）' : '') + '。';
+  });
+  R(/^길이\+둘레 (\d+)cm가 한도 (\d+)cm를 넘어요(?:\((EMS|소포|EMS 프리미엄) 기준\))?\.\s*/, function (m) {
+    return 'Length + girth (' + m[1] + ' cm) exceeds the limit of ' + m[2] + ' cm' + (m[3] ? ' (' + sv(m[3], 'en') + ')' : '') + '.';
+  }, function (m) {
+    return '長さ＋周囲' + m[1] + 'cmが上限' + m[2] + 'cmを超えています' + (m[3] ? '（' + sv(m[3], 'ja') + '基準）' : '') + '。';
+  });
+
+  /* 기본 안내 */
+  R(/^일부 지역은 배달이 안 될 수 있어요\. 받는 주소를 알려주시면 확인해 드려요\.\s*/, 'Some areas may not be deliverable. Send us the address and we\'ll check.', '一部地域は配達できない場合があります。住所をお知らせいただければ確認します。');
+  R(/^선편은 실제 무게로만 계산해요\. 배송 기간은 보통 수 주에서 몇 달까지 걸려요\.\s*/, 'Sea mail is charged on actual weight only. Delivery usually takes from a few weeks to a few months.', '船便は実重量のみで計算します。お届けには通常数週間から数か月かかります。');
+  R(/^유류할증료가 포함된 비서류 요금이에요\. 일부 지역은 서비스가 안 될 수 있어요\.\s*/, 'The rate includes the fuel surcharge and applies to non-document shipments. Some areas may not be served.', '燃料割増を含む非書類料金です。一部地域はサービス対象外の場合があります。');
+
+  /* 품목별 기본 안내 */
+  R(/^보조배터리·충전용 배터리만 따로 보내는 건 어려워요\. 우체국에 문의해 주세요\.\s*/, 'Sending power banks or rechargeable batteries on their own is difficult. Please ask us first.', 'モバイルバッテリーや充電池のみを送ることは難しいです。お問い合わせください。');
+  R(/^향수, 스프레이\(압축용기\), 라이터 연료 같은 인화성 물품은 항공 발송이 어려워요\. 우체국에 문의해 주세요\.\s*/, 'Flammable items such as perfume, spray cans and lighter fuel are difficult to send by air. Please ask us first.', '香水・スプレー（圧縮容器）・ライター燃料などの引火性物品は航空発送が難しいです。お問い合わせください。');
+  R(/^이 나라는 EMS 프리미엄으로도 배터리 든 제품을 받지 않아요\. 우체국에 문의해 주세요\.\s*/, 'This country does not accept battery-powered products even by EMS Premium. Please ask us first.', 'この国はEMSプレミアムでもバッテリー入り製品を受け付けません。お問い合わせください。');
+  R(/^배터리 든 제품은 기기에 장착된 것만 최대 2개\(리튬이온 100Wh 이하, 충전율 30% 이하, 한 상자 5kg 이하\)까지 가능해요\. 지역에 따라 제한이 있어 접수 전에 확인해 드려요\.\s*/, 'Battery-powered products are allowed only when the battery is installed in the device, up to 2 devices (lithium-ion 100 Wh or less, charged to 30% or less, 5 kg or less per box). Some areas have further limits, so we check before accepting.', 'バッテリー入り製品は機器に装着された状態で最大2個まで可能です（リチウムイオン100Wh以下、充電率30%以下、1箱5kg以下）。地域により制限があるため受付前に確認します。');
+  R(/^EMS 프리미엄\(FedEx\)은 영양제·건강식품을 받는지 확인이 필요해요\. 우체국에 문의해 주세요\.\s*/, 'We need to check whether EMS Premium (FedEx) accepts supplements and health foods. Please ask us first.', 'EMSプレミアム（FedEx）がサプリ・健康食品を受け付けるか確認が必要です。お問い合わせください。');
+  R(/^판매용 완제품\(뜯지 않은 것\)은 보낼 수 있어요\. 나라마다 들여올 수 있는 수량이 정해져 있어요\.\s*/, 'Sealed products for sale can be sent. Each country limits how much may be imported.', '販売用の未開封の完成品は送れます。国ごとに持ち込み数量の制限があります。');
+  R(/^EMS 프리미엄\(FedEx\)은 음식물을 접수하지 않아요\. 음식물은 FedEx 발송불가 품목이라 EMS·항공소포·선편으로 보내 주세요\.\s*/, 'EMS Premium (FedEx) does not accept food. Food cannot be shipped by FedEx, so please use EMS, air parcel or sea mail.', 'EMSプレミアム（FedEx）は食品を受け付けません。食品はFedEx発送不可のため、EMS・航空小包・船便をご利用ください。');
+  R(/^EMS 프리미엄\(FedEx\)은 의약품을 받지 않아요\. 우체국에 문의해 주세요\.\s*/, 'EMS Premium (FedEx) does not accept medicines. Please ask us first.', 'EMSプレミアム（FedEx）は医薬品を受け付けません。お問い合わせください。');
+  R(/^알코올이 든 스킨·미스트·향수는 EMS 프리미엄으로 보낼 수 없어요\.\s*/, 'Alcohol-based toners, mists and perfumes cannot be sent by EMS Premium.', 'アルコール入りの化粧水・ミスト・香水はEMSプレミアムで送れません。');
+  R(/^이 나라로 가는 EMS·항공소포에는 액체류·화장품·식품을 실을 수 없어요\(9월 21일 공지\)\. EMS 프리미엄을 확인해 주세요\. 우체국에 문의해 주세요\.\s*/, 'Liquids, cosmetics and food cannot be carried on EMS or air parcel to this country (notice of 21 September). Please consider EMS Premium and ask us first.', 'この国へのEMS・航空小包には液体類・化粧品・食品を積めません（9月21日のお知らせ）。EMSプレミアムをご検討のうえ、お問い合わせください。');
+  R(/^충전식 리튬 배터리가 든 기기\(휴대폰, 노트북, 무선이어폰 등\)는 EMS·소포로 보낼 수 없어요\. 보통 EMS 프리미엄으로 안내해 드려요\. 우체국에 문의해 주세요\.\s*/, 'Devices with a rechargeable lithium battery (phones, laptops, wireless earbuds, etc.) cannot be sent by EMS or parcel. We usually ship them by EMS Premium — please ask us first.', '充電式リチウム電池入りの機器（携帯電話・ノートパソコン・ワイヤレスイヤホンなど）はEMS・小包で送れません。通常はEMSプレミアムでご案内します。お問い合わせください。');
+  R(/^시중에서 파는 완제품은 뜯지 않은 채로 보내면 괜찮아요\. 집에서 만든 음식은 세관에서 걸릴 수 있어요\. 받는 나라 규정에 따라 폐기될 수 있고 변질은 보상되지 않아요\.\s*/, 'Sealed products bought in shops are fine. Homemade food may be stopped by customs, and it can be disposed of under the destination country\'s rules; spoilage is not compensated.', '市販の未開封の完成品は問題ありません。自家製の食品は税関で止まる場合があり、受け入れ国の規則により廃棄されることがあります。変質の補償はありません。');
+  R(/^위험 표시가 없는 완제품 약은 가능하고, 조제약은 처방전을 함께 넣어 주세요\. 나라별 반입 수량 제한이 있어요\.\s*/, 'Sealed medicines without a hazard symbol are allowed; for dispensed medicines, include the prescription. Each country limits the quantity.', '危険表示のない未開封の薬は可能です。調剤薬は処方箋を同梱してください。国ごとに持ち込み数量の制限があります。');
+  R(/^완제품은 가능해요\. 스프레이형이거나 용기에 불꽃\(화기\) 표시가 있으면 어렵고, 샘플은 MSDS가 필요해요\.\s*/, 'Sealed products are fine. Spray types, or containers with a flame symbol, are difficult; samples need an MSDS.', '完成品は可能です。スプレー式や容器に火気表示があるものは難しく、サンプルはMSDSが必要です。');
+  R(/^항공소포·선편소포로는 김치를 접수하지 않아요\. EMS로 보내 주세요\.\s*/, 'Kimchi cannot be sent by air parcel or sea mail. Please use EMS.', '航空小包・船便小包ではキムチを受け付けません。EMSをご利用ください。');
+  R(/^김치는 국물이 새거나 발효될 수 있어 보통 EMS로 보내요\. 소포로 보내려면 우체국에 물어봐 주세요\.\s*/, 'Kimchi can leak or ferment, so it usually goes by EMS. If you want to use a parcel service, please ask us.', 'キムチは汁漏れや発酵の恐れがあるため、通常はEMSで送ります。小包で送る場合はお問い合わせください。');
+  R(/^금속 캔에 담으면 집에서 담근 김치도 보낼 수 있어요\. 통관이 늦어져 상해도 보상은 안 돼요\.\s*/, 'Homemade kimchi is accepted in a metal can. Compensation is not paid for spoilage caused by slow customs clearance.', '金属缶に入れれば自家製キムチも送れます。通関の遅れによる変質は補償されません。');
+  R(/^EMS 프리미엄\(FedEx\)은 음식물을 접수하지 않아요\. 김치는 금속 캔에 담아 EMS로 보내 주세요\.\s*/, 'EMS Premium (FedEx) does not accept food. Put the kimchi in a metal can and send it by EMS.', 'EMSプレミアム（FedEx）は食品を受け付けません。キムチは金属缶に入れてEMSでお送りください。');
+  R(/^라벨 있는 뜯지 않은 완제품만 보낼 수 있어요\. 새지 않게 밀봉해서 포장해 드려요\.\s*/, 'Only sealed products with a label can be sent. We pack them so they don\'t leak.', 'ラベルのある未開封の完成品のみ送れます。漏れないように密閉してお包みします。');
+  R(/^이 나라는 김치 접수 안내가 따로 없어요\.\s*/, 'This country has no specific kimchi notice.', 'この国にはキムチ受付に関する特別な案内がありません。');
+
+  /* 김치 캔 규정 */
+  R(/^김치는 금속 캔 용기에 담아 내용물을 70% 이하로 채워야 보낼 수 있어요\.(?:\s*\((알래스카, 하와이 제외|오키나와 제외)\)\.?)?\s*/, function (m) {
+    return 'Kimchi must be packed in a metal can, filled to 70% or less' + (m[1] ? ' (except ' + (m[1].indexOf('알래스카') >= 0 ? 'Alaska and Hawaii' : 'Okinawa') + ')' : '') + '.';
+  }, function (m) {
+    return 'キムチは金属缶に内容物70%以下で詰めれば送れます' + (m[1] ? '（' + (m[1].indexOf('알래스카') >= 0 ? 'アラスカ・ハワイ' : '沖縄') + 'を除く）' : '') + '。';
+  });
+  R(/^김치는 금속 캔 용기에 담아야 보낼 수 있어요\.(?:\s*\((오키나와 제외)\)\.?)?\s*/, function (m) {
+    return 'Kimchi must be packed in a metal can' + (m[1] ? ' (except Okinawa)' : '') + '.';
+  }, function (m) {
+    return 'キムチは金属缶に入れれば送れます' + (m[1] ? '（沖縄を除く）' : '') + '。';
+  });
+  R(/^국제특급\(EMS\)으로만 접수돼요\.\s*/, 'It is accepted by EMS only.', '国際特急（EMS）のみ受付となります。');
+
+  /* 값이 변하는 안내 (수가·수량) */
+  R(/^김치는 금속 캔 용기에 담아 내용물을 70% 이하로 채워야 보낼 수 있어요\./, 'Kimchi must be packed in a metal can, filled to 70% or less.', 'キムチは金属缶に内容物70%以下で詰めれば送れます。');
+
+  /* ---------- 안내(notices) 문장 ---------- */
+  var NOTICE_LABEL = {
+    '배송 지연': ['Delivery delay', '配送遅延'],
+    '관세·면세': ['Customs & duty-free', '関税・免税'],
+    '미국 관세': ['US customs', 'アメリカ関税'],
+    '유럽 통관': ['EU customs', 'EU通関'],
+    '물품 제한': ['Item restrictions', '物品制限'],
+    '접수 중지': ['Suspended', '受付停止'],
+    'EMS 프리미엄만 가능': ['EMS Premium only', 'EMSプレミアムのみ'],
+    '발송 안내': ['Shipping notice', '発送のご案内']
+  };
+  var NOTICE_TEXT = {
+    '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요.': 'EMS and parcels can\'t be sent to this country right now, so only EMS Premium is available.',
+    '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (공항 폐쇄, 10월 12일 공지)': 'EMS and parcels can\'t be sent to this country right now, so only EMS Premium is available (airport closed, notice of 12 October).',
+    '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (부에노스아이레스 공항 공사, 10월 8일 공지)': 'EMS and parcels can\'t be sent to this country right now, so only EMS Premium is available (Buenos Aires airport works, notice of 8 October).',
+    '지금 이 나라로는 우체국 국제우편 접수가 어려워요. 우체국에 문의해 주세요.': 'International mail to this country is currently difficult. Please ask us first.',
+    'EMS·항공소포에는 액체류·화장품·식품을 실을 수 없어요(9월 21일 공지). EMS 프리미엄은 해당 없어요.': 'Liquids, cosmetics and food cannot be carried on EMS or air parcel (notice of 21 September). EMS Premium is not affected.',
+    '홍수 영향으로 우편번호 10520, 24XXX, 25XXX, 26XXX 지역 배달이 늦어지고 있어요(9월 30일 공지).': 'Flooding is delaying delivery in postcodes 10520 and 24XXX, 25XXX, 26XXX (notice of 30 September).',
+    '캄보디아행 항공 우편물(EMS 포함)은 비행기에 싣기까지 3주 이상 걸리고 있어요. 상할 수 있는 음식은 보내지 않는 게 좋아요.': 'Air mail to Cambodia (including EMS) waits more than 3 weeks to be loaded. Avoid sending food that can spoil.',
+    '12월 3주까지 주요 항공사 운항 스케줄 변경으로 배송이 지연될 수 있어요 (12월 3일 공지).': 'Delivery may be delayed until the third week of December because of airline schedule changes (notice of 3 December).',
+    '미국은 모든 우편물에 관세가 붙어요(품목별 관세에 최대 12.5% 추가). 대가 없는 개인 간 선물로 받는 사람 기준 하루 100달러 이하면 면세예요. 쇼핑몰 구매품·대리구매·받는 분이 돈을 보낸 물건은 면세가 안 돼요. 서적·CD 같은 정보성 물품은 추가 관세가 없어요.': 'The US applies duty to all mail (up to 12.5% on top of the item duty). Gifts between individuals with no payment are duty-free up to USD 100 per recipient per day. Items bought from shops, bought on someone\'s behalf, or paid for by the recipient are not duty-free. Informational items such as books and CDs have no extra duty.',
+    '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 PID가 있어야 접수돼요.': 'This is an EU country. Gifts between individuals are free of duty and VAT up to EUR 45; above that the recipient pays. Commercial goods need a PID (product identifier) and a customs handling fee (EUR 2 per item); commercial shipments up to EUR 150 are accepted only with a PID.',
+    '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 지금 EMS 프리미엄으로만 접수돼요.': 'This is an EU country. Gifts between individuals are free of duty and VAT up to EUR 45; above that the recipient pays. Commercial goods need a PID (product identifier) and a customs handling fee (EUR 2 per item); commercial shipments up to EUR 150 are accepted only by EMS Premium for now.',
+    '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 PID가 있어야 접수돼요. 독일은 개인 선물도 45유로를 넘으면 EMS 프리미엄으로 접수해요.': 'This is an EU country. Gifts between individuals are free of duty and VAT up to EUR 45; above that the recipient pays. Commercial goods need a PID (product identifier) and a customs handling fee (EUR 2 per item); commercial shipments up to EUR 150 are accepted only with a PID. In Germany, personal gifts over EUR 45 go by EMS Premium.'
+  };
+  var NOTICE_JA = {
+    '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요.': '現在この国へはEMS・小包を送れないため、EMSプレミアムのみ利用できます。',
+    '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (공항 폐쇄, 10월 12일 공지)': '現在この国へはEMS・小包を送れないため、EMSプレミアムのみ利用できます（空港閉鎖、10月12日のお知らせ）。',
+    '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (부에노스아이레스 공항 공사, 10월 8일 공지)': '現在この国へはEMS・小包を送れないため、EMSプレミアムのみ利用できます（ブエノスアイレス空港工事、10月8日のお知らせ）。',
+    '지금 이 나라로는 우체국 국제우편 접수가 어려워요. 우체국에 문의해 주세요.': '現在この国への国際郵便の受付は難しい状況です。お問い合わせください。',
+    'EMS·항공소포에는 액체류·화장품·식품을 실을 수 없어요(9월 21일 공지). EMS 프리미엄은 해당 없어요.': 'EMS・航空小包には液体類・化粧品・食品を積めません（9月21日のお知らせ）。EMSプレミアムは対象外です。',
+    '홍수 영향으로 우편번호 10520, 24XXX, 25XXX, 26XXX 지역 배달이 늦어지고 있어요(9월 30일 공지).': '洪水の影響で郵便番号10520、24XXX、25XXX、26XXX地域の配達が遅れています（9月30日のお知らせ）。',
+    '캄보디아행 항공 우편물(EMS 포함)은 비행기에 싣기까지 3주 이상 걸리고 있어요. 상할 수 있는 음식은 보내지 않는 게 좋아요.': 'カンボジア行きの航空郵便物（EMS含む）は飛行機に積むまで3週間以上かかっています。傷みやすい食品は送らない方がよいです。',
+    '12월 3주까지 주요 항공사 운항 스케줄 변경으로 배송이 지연될 수 있어요 (12월 3일 공지).': '12月第3週まで主要航空会社の運航スケジュール変更により配送が遅れる場合があります（12月3日のお知らせ）。',
+    '미국은 모든 우편물에 관세가 붙어요(품목별 관세에 최대 12.5% 추가). 대가 없는 개인 간 선물로 받는 사람 기준 하루 100달러 이하면 면세예요. 쇼핑몰 구매품·대리구매·받는 분이 돈을 보낸 물건은 면세가 안 돼요. 서적·CD 같은 정보성 물품은 추가 관세가 없어요.': 'アメリカはすべての郵便物に関税がかかります（品目別関税に最大12.5%追加）。対価のない個人間の贈り物は受取人1日100ドル以下なら免税です。通販購入品・代理購入・受取人が代金を支払った品は免税になりません。書籍・CDなどの情報性物品は追加関税がありません。',
+    '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 PID가 있어야 접수돼요.': 'EU加盟国です。個人間の贈り物は45ユーロ以下なら関税・付加価値税はかからず、超えると受取人が負担します。販売用（事業者）の品はPID（製品識別番号）の入力と通関手数料（品目あたり2ユーロ）が加算され、150ユーロ以下の販売用はPIDがないと受付できません。',
+    '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 지금 EMS 프리미엄으로만 접수돼요.': 'EU加盟国です。個人間の贈り物は45ユーロ以下なら関税・付加価値税はかからず、超えると受取人が負担します。販売用（事業者）の品はPID（製品識別番号）の入力と通関手数料（品目あたり2ユーロ）が加算され、150ユーロ以下の販売用は現在EMSプレミアムのみ受付しています。',
+    '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 PID가 있어야 접수돼요. 독일은 개인 선물도 45유로를 넘으면 EMS 프리미엄으로 접수해요.': 'EU加盟国です。個人間の贈り物は45ユーロ以下なら関税・付加価値税はかからず、超えると受取人が負担します。販売用（事業者）の品はPID（製品識別番号）の入力と通関手数料（品目あたり2ユーロ）が加算され、150ユーロ以下の販売用はPIDがないと受付できません。ドイツは個人の贈り物も45ユーロを超えるとEMSプレミアムで受け付けます。'
+  };
+
+  /* ---------- 번역 실행 ---------- */
+  function trPart(s) {
+    var out = '', rest = s, guard = 0;
+    while (rest && guard++ < 30) {
+      rest = rest.replace(/^\s+/, '');
+      if (!rest) break;
+      /* 나라 제한 라벨 */
+      var lm = /^(.+?) (금지품목|제한품목|일부 금지): /.exec(rest);
+      if (lm) {
+        var after = rest.slice(lm[0].length), key = null;
+        for (var q = 0; q < SUBJ_KEYS.length; q++) {
+          if (after.indexOf(SUBJ_KEYS[q]) === 0) { key = SUBJ_KEYS[q]; break; }
+        }
+        if (key) {
+          out += (out ? ' ' : '') + labelText({ 1: lm[1], 2: lm[2], 3: key }, lang);
+          rest = after.slice(key.length).replace(/^[.\s]+/, '');
+          continue;
+        }
+        var end = after.indexOf('. ');
+        if (end < 0) end = after.length - 1;
+        out += (out ? ' ' : '') + labelText({ 1: lm[1], 2: lm[2], 3: after.slice(0, end + 1) }, lang);
+        rest = after.slice(end + 1);
+        continue;
+      }
+      var hit = null;
+      for (var i = 0; i < RULES.length; i++) {
+        var m = RULES[i].re.exec(rest);
+        if (m) { hit = { r: RULES[i], m: m }; break; }
+      }
+      if (!hit) { out += (out ? ' ' : '') + rest; break; }
+      var fn = hit.r[lang];
+      var txt = typeof fn === 'function' ? fn(hit.m) : fill(fn, hit.m);
+      out += (out ? ' ' : '') + txt;
+      rest = rest.slice(hit.m[0].length);
+    }
+    return out;
+  }
+  function tr(text) {
+    if (lang === 'kr' || text == null) return text;
+    var s = String(text);
+    if (NOTICE_TEXT[s] || NOTICE_JA[s]) {
+      var nt = lang === 'ja' ? (NOTICE_JA[s] || NOTICE_TEXT[s]) : (NOTICE_TEXT[s] || NOTICE_JA[s]);
+      return nt;
+    }
+    var out = s.split(' · ').map(trPart).join(' · ');
+    if (lang === 'ja') out = out.replace(/。[ 　]+/g, '。');
+    return out;
+  }
+  function trLabel(text) {
+    if (lang === 'kr' || !text) return text;
+    var l = NOTICE_LABEL[text];
+    return l ? l[lang === 'en' ? 0 : 1] : tr(text);
+  }
+  function trZipHint(text) {
+    if (lang === 'kr' || !text) return text;
+    var rules = [
+      [/^(\d+)자리예요 \(예: (.+)\)$/, '$1 digits (e.g. $2)', '$1桁（例：$2）'],
+      [/^(\d+)자리예요$/, '$1 digits', '$1桁'],
+      [/^(\d+)자리\(뒤 2자리는 선택\)예요 \(예: (.+)\)$/, '$1 digits (last 2 optional) (e.g. $2)', '$1桁（下2桁は任意）（例：$2）'],
+      [/^(.+) 형식이에요 \(예: (.+)\)$/, 'Format $1 (e.g. $2)', '$1 形式（例：$2）'],
+      [/^(.+) 형식이에요$/, 'Format $1', '$1 形式'],
+      [/^예: (.+)$/, 'e.g. $1', '例：$1'],
+      [/^없으면 비워 두셔도 돼요$/, 'Optional — leave blank if none', 'ない場合は空欄で構いません'],
+      [/^우편번호는 (\d+) 하나만 써요$/, 'Use $1 for all addresses', '郵便番号は$1のみ使用します']
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      var m = rules[i][0].exec(String(text).trim());
+      if (m) return fill(rules[i][lang === 'en' ? 1 : 2], m);
+    }
+    return text;
+  }
+  function trStName(text) {
+    if (lang === 'kr' || !text) return text;
+    var key = 'st.' + String(text).replace(/\s+/g, '');
+    var v = UI[lang][key];
+    return v == null ? (lang === 'en' ? 'State / Province' : '州・道') : v;
+  }
+
+  /* ---------- 공개 API ---------- */
+  function t(k, v) {
+    var s = UI[lang] && UI[lang][k];
+    if (s == null) s = UI.kr[k] != null ? UI.kr[k] : k;
+    if (v) s = s.replace(/\{(\w+)\}/g, function (_, n) { return v[n] == null ? '' : v[n]; });
+    return s;
+  }
+  function set(l) {
+    if (!HTML_LANG[l]) l = 'kr';
+    lang = l;
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.lang = HTML_LANG[l];
+    }
+  }
+  function apply(root) {
+    var r = root || document;
+    [].forEach.call(r.querySelectorAll('[data-i18n]'), function (el) {
+      el.innerHTML = t(el.getAttribute('data-i18n'));
+    });
+    [].forEach.call(r.querySelectorAll('[data-i18n-html]'), function (el) {
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    [].forEach.call(r.querySelectorAll('[data-i18n-ph]'), function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    [].forEach.call(r.querySelectorAll('[data-i18n-aria]'), function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    [].forEach.call(r.querySelectorAll('[data-i18n-title]'), function (el) {
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+  }
+  function num(n) {
+    var v = +(n || 0);
+    try { return v.toLocaleString(lang === 'kr' ? 'ko-KR' : 'en-US'); } catch (e) { return String(v); }
+  }
+  function cur() { return lang === 'kr' ? '원' : (lang === 'ja' ? 'ウォン' : 'KRW'); }
+  function money(n) { return num(n) + (lang === 'en' ? ' ' : '') + cur(); }
+
+  return {
+    get lang() { return lang; },
+    set: set, t: t, tr: tr, trLabel: trLabel, trZipHint: trZipHint, trStName: trStName,
+    apply: apply, cn: cn, cnSearch: cnSearch, item: item, box: box,
+    itemWords: ITEM_WORDS, num: num, cur: cur, money: money,
+    langs: ['kr', 'en', 'ja']
+  };
+})();
+
+</script>
 <header class="top">
   <div class="brand">
     <span class="mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><path d="M3 8.5h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fff"/><path d="M3 8.5l9 6.5 9-6.5" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M3 8.5V6.6A1.6 1.6 0 0 1 4.6 5h14.8A1.6 1.6 0 0 1 21 6.6v1.9" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
     </span>
-    <div class="who"><b>정읍영원우체국</b><span>해외배송 견적 · 사전접수</span></div>
+    <div class="who"><b data-i18n="brand.name">정읍영원우체국</b><span data-i18n="brand.sub">해외배송 견적 · 사전접수</span></div>
+    <div class="langs" id="langs" role="group" data-i18n-aria="lang.aria" aria-label="언어 선택">
+      <button type="button" data-lang="kr">한국어</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ja">日本語</button>
+    </div>
   </div>
-  <nav class="steps" id="steps" aria-label="진행 단계">
-    <button type="button" class="st" data-goto="1"><i>1</i><span>나라</span></button>
-    <button type="button" class="st" data-goto="2"><i>2</i><span>물건</span></button>
-    <button type="button" class="st" data-goto="3"><i>3</i><span>상자</span></button>
-    <button type="button" class="st" data-goto="4"><i>4</i><span>요금</span></button>
-    <button type="button" class="st" data-goto="5"><i>5</i><span>접수</span></button>
+  <nav class="steps" id="steps" data-i18n-aria="steps.aria" aria-label="진행 단계">
+    <button type="button" class="st" data-goto="1"><i>1</i><span data-i18n="step.1">나라</span></button>
+    <button type="button" class="st" data-goto="2"><i>2</i><span data-i18n="step.2">물건</span></button>
+    <button type="button" class="st" data-goto="3"><i>3</i><span data-i18n="step.3">상자</span></button>
+    <button type="button" class="st" data-goto="4"><i>4</i><span data-i18n="step.4">요금</span></button>
+    <button type="button" class="st" data-goto="5"><i>5</i><span data-i18n="step.5">접수</span></button>
   </nav>
 </header>
 
 <main>
   <!-- 1 나라 -->
   <section class="screen on" id="s1" aria-labelledby="h1t">
-    <h2 id="h1t">어디로 보내세요?</h2>
-    <p class="lead">나라를 고르면 보낼 수 있는 방법과 요금을 알려 드려요.</p>
+    <h2 id="h1t" data-i18n="s1.title">어디로 보내세요?</h2>
+    <p class="lead" data-i18n="s1.lead">나라를 고르면 보낼 수 있는 방법과 요금을 알려 드려요.</p>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="qc" type="search" placeholder="나라 이름 검색 (미국, USA, ㅁㄱ)" autocomplete="off" enterkeyhint="search" aria-label="나라 이름 검색">
-      <button type="button" class="xbtn" id="qcx" aria-label="지우기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <input id="qc" type="search" placeholder="나라 이름 검색 (미국, USA, ㅁㄱ)" autocomplete="off" enterkeyhint="search" data-i18n-ph="s1.search.ph" data-i18n-aria="s1.search.aria" aria-label="나라 이름 검색">
+      <button type="button" class="xbtn" id="qcx" data-i18n-aria="s1.clear" aria-label="지우기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
-    <div class="quick" id="quick" role="group" aria-label="자주 찾는 나라"></div>
-    <ul class="clist" id="clist" role="listbox" aria-label="나라 목록"></ul>
+    <div class="quick" id="quick" role="group" data-i18n-aria="s1.quick.aria" aria-label="자주 찾는 나라"></div>
+    <ul class="clist" id="clist" role="listbox" data-i18n-aria="s1.list.aria" aria-label="나라 목록"></ul>
   </section>
 
   <!-- 2 물건 -->
   <section class="screen" id="s2" aria-labelledby="h2t">
-    <p class="eyebrow">2단계 · 물건</p>
-    <h2 id="h2t">무엇을 보내세요?</h2>
-    <p class="lead">여러 개를 고르셔도 돼요. 고른 물건에 따라 보낼 수 있는 방법이 달라져요.</p>
-    <div class="tiles" id="items" role="group" aria-label="물건 종류"></div>
+    <p class="eyebrow" data-i18n="s2.eyebrow">2단계 · 물건</p>
+    <h2 id="h2t" data-i18n="s2.title">무엇을 보내세요?</h2>
+    <p class="lead" data-i18n="s2.lead">여러 개를 고르셔도 돼요. 고른 물건에 따라 보낼 수 있는 방법이 달라져요.</p>
+    <div class="search isearch">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="iq" type="search" placeholder="품목 검색 (라면, 화장품, 향수)" autocomplete="off" enterkeyhint="search" data-i18n-ph="s2.search.ph" data-i18n-aria="s2.search.aria" aria-label="품목 검색">
+      <button type="button" class="xbtn" id="iqx" data-i18n-aria="s1.clear" aria-label="지우기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="iqres" id="iqRes" hidden></div>
+    <div class="tiles" id="items" role="group" data-i18n-aria="s2.aria" aria-label="물건 종류"></div>
     <div class="picked-note" id="itemNote" hidden></div>
   </section>
 
   <!-- 3 상자 -->
   <section class="screen" id="s3" aria-labelledby="h3t">
-    <p class="eyebrow">3단계 · 상자</p>
-    <h2 id="h3t">어떤 상자에 담으세요?</h2>
-    <p class="lead">우체국 상자는 값이 0원이에요. 담을 물건이 애매하면 큰 상자를 고르셔도 돼요.</p>
-    <div class="boxlist" id="boxes" role="group" aria-label="상자 종류"></div>
+    <p class="eyebrow" data-i18n="s3.eyebrow">3단계 · 상자</p>
+    <h2 id="h3t" data-i18n="s3.title">어떤 상자에 담으세요?</h2>
+    <p class="lead" data-i18n="s3.lead">우체국 상자는 값이 0원이에요. 담을 물건이 애매하면 큰 상자를 고르셔도 돼요.</p>
+    <div class="boxlist" id="boxes" role="group" data-i18n-aria="s3.aria" aria-label="상자 종류"></div>
     <div class="dims" id="dimsWrap" hidden>
-      <div><label for="dL">가로 cm</label><input id="dL" inputmode="decimal" autocomplete="off"></div>
-      <div><label for="dW">세로 cm</label><input id="dW" inputmode="decimal" autocomplete="off"></div>
-      <div><label for="dH">높이 cm</label><input id="dH" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="dL" data-i18n="s3.dims.w">가로 cm</label><input id="dL" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="dW" data-i18n="s3.dims.l">세로 cm</label><input id="dW" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="dH" data-i18n="s3.dims.h">높이 cm</label><input id="dH" inputmode="decimal" autocomplete="off"></div>
     </div>
     <div class="weight">
       <div class="wt">
-        <label for="kg">무게</label>
+        <label for="kg" data-i18n="s3.weight">무게</label>
         <div class="stepper">
-          <button type="button" id="kgM" aria-label="0.5kg 줄이기">−</button>
-          <span class="kv"><input id="kg" inputmode="decimal" value="3" autocomplete="off" aria-label="무게(kg)"><span class="u">kg</span></span>
-          <button type="button" id="kgP" aria-label="0.5kg 늘리기">+</button>
+          <button type="button" id="kgM" data-i18n-aria="s3.minus" aria-label="0.5kg 줄이기">−</button>
+          <span class="kv"><input id="kg" inputmode="decimal" value="3" autocomplete="off" data-i18n-aria="s3.kg.aria" aria-label="무게(kg)"><span class="u">kg</span></span>
+          <button type="button" id="kgP" data-i18n-aria="s3.plus" aria-label="0.5kg 늘리기">+</button>
         </div>
       </div>
       <p class="hint" id="kgHint"></p>
@@ -930,35 +1743,35 @@ function splitOneLine(raw){
 
   <!-- 4 요금 -->
   <section class="screen" id="s4" aria-labelledby="h4t">
-    <h2 id="h4t" class="sr">요금</h2>
+    <h2 id="h4t" class="sr" data-i18n="s4.h">요금</h2>
     <div class="crumb" id="crumb"></div>
     <div id="askAlert"></div>
     <div id="itemSum"></div>
     <details class="fold" id="noticeFold" hidden><summary id="noticeSum"><span id="noticeTitle"></span><span class="car">▾</span></summary><div class="body" id="noticeBody"></div></details>
     <div id="cards"></div>
     <details class="fold" id="noFold" hidden><summary><span id="noTitle"></span><span class="car">▾</span></summary><div class="body" id="noBody"></div></details>
-    <div class="row2">
-      <button type="button" class="btn ghost" id="copyQuote">견적만 복사</button>
-      <a class="btn ghost" id="kakao" href="https://pf.kakao.com/_wYcxhX/chat" target="_blank" rel="noopener">카톡 상담</a>
+    <div class="row2" id="row2">
+      <button type="button" class="btn ghost" id="copyQuote" data-i18n="s4.copy">견적만 복사</button>
+      <a class="btn ghost" id="kakao" href="https://pf.kakao.com/_wYcxhX/chat" target="_blank" rel="noopener" data-i18n="s4.kakao">카톡 상담</a>
     </div>
-    <p class="tiny">표시 요금은 인터넷우체국 사전접수 기준 예상 금액이에요. 접수할 때 확정돼요.</p>
+    <p class="tiny" data-i18n="s4.tiny">표시 요금은 인터넷우체국 사전접수 기준 예상 금액이에요. 접수할 때 확정돼요.</p>
   </section>
 
   <!-- 5 접수 -->
   <section class="screen" id="s5" aria-labelledby="h5t">
-    <h2 id="h5t" class="sr">사전접수</h2>
+    <h2 id="h5t" class="sr" data-i18n="s5.h">사전접수</h2>
     <div class="sumbar" id="sumbar"></div>
     <div id="askStep5"></div>
 
-    <div class="tabs" role="tablist" aria-label="주소 입력 방법">
-      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA" data-tab="search">🔍 해외 주소 검색</button>
-      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB" data-tab="paste">📋 한 줄 주소 붙여넣기</button>
+    <div class="tabs" role="tablist" data-i18n-aria="s5.tabs.aria" aria-label="주소 입력 방법">
+      <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA" data-tab="search" data-i18n="s5.tab.search">🔍 해외 주소 검색</button>
+      <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB" data-tab="paste" data-i18n="s5.tab.paste">📋 한 줄 주소 붙여넣기</button>
     </div>
 
     <div class="panel" id="panelA" role="tabpanel" aria-labelledby="tabA">
       <div class="field">
-        <input id="aq" type="search" placeholder="영문 주소나 건물 이름 (예: 1600 Amphitheatre Pkwy)" autocomplete="off" enterkeyhint="search" aria-label="해외 주소 검색어">
-        <button type="button" class="sbtn" id="abtn">검색</button>
+        <input id="aq" type="search" placeholder="영문 주소나 건물 이름 (예: 1600 Amphitheatre Pkwy)" autocomplete="off" enterkeyhint="search" data-i18n-ph="s5.addr.ph" data-i18n-aria="s5.addr.aria" aria-label="해외 주소 검색어">
+        <button type="button" class="sbtn" id="abtn" data-i18n="s5.addr.btn">검색</button>
       </div>
       <p class="hintline" id="aHint">도로명·건물명을 영문으로 넣어 주세요. 지도에 있는 주소를 찾아 칸에 채워 드려요.</p>
       <div id="aRes"></div>
@@ -966,69 +1779,69 @@ function splitOneLine(raw){
 
     <div class="panel" id="panelB" role="tabpanel" aria-labelledby="tabB" hidden>
       <div class="fg">
-        <label for="pasteBox">카톡이나 구글맵에서 복사한 영문 주소를 그대로 붙여넣으세요</label>
-        <textarea id="pasteBox" placeholder="예) 1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA"></textarea>
+        <label for="pasteBox" data-i18n="s5.paste.label">카톡이나 구글맵에서 복사한 영문 주소를 그대로 붙여넣으세요</label>
+        <textarea id="pasteBox" placeholder="예) 1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA" data-i18n-ph="s5.paste.ph"></textarea>
       </div>
-      <button type="button" class="btn ghost" id="pasteBtn" style="margin-top:9px">칸에 채우기</button>
+      <button type="button" class="btn ghost" id="pasteBtn" style="margin-top:9px" data-i18n="s5.paste.btn">칸에 채우기</button>
     </div>
 
     <form id="f" autocomplete="off" novalidate>
-      <div class="sec-hd">보내는 분 (신청자)</div>
+      <div class="sec-hd" data-i18n="s5.from.title">보내는 분 (신청자)</div>
       <div class="grid2">
         <div class="fg">
-          <label for="fFromName">보내는 분 성함</label>
-          <input id="fFromName" placeholder="예) 김민수" autocomplete="name">
+          <label for="fFromName" data-i18n="s5.from.name">보내는 분 성함</label>
+          <input id="fFromName" placeholder="예) 김민수" autocomplete="name" data-i18n-ph="s5.from.name.ph">
         </div>
         <div class="fg">
-          <label for="fFromTel">보내는 분 연락처</label>
-          <input id="fFromTel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="tel">
+          <label for="fFromTel" data-i18n="s5.from.tel">보내는 분 연락처</label>
+          <input id="fFromTel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="tel" data-i18n-ph="s5.from.tel.ph">
         </div>
       </div>
-      <div class="sec-hd">받는 분</div>
+      <div class="sec-hd" data-i18n="s5.to.title">받는 분</div>
       <div class="fg">
-        <label for="fName">받는 분 영문 이름<em>필수</em></label>
-        <input id="fName" placeholder="예) KIM MINSU" autocapitalize="characters" spellcheck="false">
+        <label for="fName"><span data-i18n="s5.to.name">받는 분 영문 이름</span><em data-i18n="s5.required">필수</em></label>
+        <input id="fName" placeholder="예) KIM MINSU" autocapitalize="characters" spellcheck="false" data-i18n-ph="s5.to.name.ph">
       </div>
       <div class="fg">
-        <label for="fTel">현지 연락처<em>필수</em></label>
+        <label for="fTel"><span data-i18n="s5.to.tel">현지 연락처</span><em data-i18n="s5.required">필수</em></label>
         <div class="telrow">
-          <select id="fCc" aria-label="국가번호"></select>
-          <input id="fTel" inputmode="tel" placeholder="번호만 (예: 650 555 1234)">
+          <select id="fCc" data-i18n-aria="s5.cc.aria" aria-label="국가번호"></select>
+          <input id="fTel" inputmode="tel" placeholder="번호만 (예: 650 555 1234)" data-i18n-ph="s5.to.tel.ph">
         </div>
       </div>
       <div class="fg">
-        <label for="fMail">이메일<em>필수</em></label>
-        <input id="fMail" inputmode="email" placeholder="예) name@example.com" spellcheck="false">
-        <p class="fhint">세관 서류 확인 및 발송·배송 안내 메일 발송에 사용됩니다.</p>
+        <label for="fMail"><span data-i18n="s5.mail">이메일</span><em data-i18n="s5.required">필수</em></label>
+        <input id="fMail" inputmode="email" placeholder="예) name@example.com" spellcheck="false" data-i18n-ph="s5.mail.ph">
+        <p class="fhint" data-i18n="s5.mail.hint">세관 서류 확인 및 발송·배송 안내 메일 발송에 사용됩니다.</p>
       </div>
       <div class="fg">
-        <label for="fA1">주소 1 (거리·번지)<em>필수</em></label>
+        <label for="fA1"><span data-i18n="s5.a1">주소 1 (거리·번지)</span><em data-i18n="s5.required">필수</em></label>
         <input id="fA1" placeholder="예) 1600 Amphitheatre Parkway" spellcheck="false">
       </div>
       <div class="fg">
-        <label for="fA2">주소 2 (동·호수)</label>
+        <label for="fA2" data-i18n="s5.a2">주소 2 (동·호수)</label>
         <input id="fA2" placeholder="예) Apt 4B" spellcheck="false">
       </div>
       <div class="grid3">
-        <div class="fg"><label for="fCity">도시<em>필수</em></label><input id="fCity" placeholder="Mountain View" spellcheck="false"></div>
+        <div class="fg"><label for="fCity"><span data-i18n="s5.city">도시</span><em data-i18n="s5.required">필수</em></label><input id="fCity" placeholder="Mountain View" spellcheck="false"></div>
         <div class="fg"><label for="fState" id="lState">주 / 도</label><input id="fState" placeholder="CA" spellcheck="false"></div>
-        <div class="fg"><label for="fZip">우편번호<em>필수</em></label><input id="fZip" placeholder="94043" spellcheck="false" autocapitalize="characters"></div>
+        <div class="fg"><label for="fZip"><span data-i18n="s5.zip">우편번호</span><em data-i18n="s5.required">필수</em></label><input id="fZip" placeholder="94043" spellcheck="false" autocapitalize="characters"></div>
       </div>
       <div class="fg">
-        <label for="fReq">요청사항</label>
-        <textarea id="fReq" placeholder="예) 파손 주의, 도착 전 연락, 선물 포장 등"></textarea>
+        <label for="fReq" data-i18n="s5.req">요청사항</label>
+        <textarea id="fReq" placeholder="예) 파손 주의, 도착 전 연락, 선물 포장 등" data-i18n-ph="s5.req.ph"></textarea>
       </div>
     </form>
 
     <div class="checks" id="chk"></div>
-    <div class="privacy"><span aria-hidden="true">🔒</span><span>입력한 정보는 서버에 저장되지 않으며 창을 닫으면 즉시 삭제됩니다. 접수 내용은 카카오톡으로 보내실 때만 우체국에 전달돼요.</span></div>
-    <details class="fold preview" id="pvFold"><summary><span>접수 내용 미리보기</span><span class="car">▾</span></summary><div class="body"><pre id="pv"></pre></div></details>
+    <div class="privacy"><span aria-hidden="true">🔒</span><span data-i18n="s5.privacy">입력한 정보는 서버에 저장되지 않으며 창을 닫으면 즉시 삭제됩니다. 접수 내용은 카카오톡으로 보내실 때만 우체국에 전달돼요.</span></div>
+    <details class="fold preview" id="pvFold"><summary><span data-i18n="s5.preview">접수 내용 미리보기</span><span class="car">▾</span></summary><div class="body"><pre id="pv"></pre></div></details>
   </section>
 </main>
 
 <div class="bar" id="bar"><div class="inner" id="barInner"></div></div>
 
-<!-- 5단계: 복사 → 카카오톡 안내 시트 -->
+<!-- 5단계: 복사 → 보내기 안내 시트 -->
 <div class="sheet" id="sendSheet" hidden>
   <div class="sheet-bg" id="ssBg"></div>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="ssTitle" aria-describedby="ssDesc" id="ssCard">
@@ -1036,16 +1849,21 @@ function splitOneLine(raw){
     <h3 id="ssTitle">접수 내용이 복사되었습니다</h3>
     <p class="ss-desc" id="ssDesc">카카오톡 채팅방 입력창에 붙여넣기 해 주세요!</p>
     <div class="ss-steps" id="ssSteps">
-      <div><b>1</b><span>아래 <b>카카오톡 채팅 열기</b>를 눌러요</span></div>
-      <div><b>2</b><span>채팅 입력창을 길게 눌러 <b>붙여넣기</b>를 눌러요</span></div>
-      <div><b>3</b><span>내용을 확인하고 보내기를 눌러요</span></div>
+      <div><b>1</b><span id="ssStep1">아래 <b>카카오톡 채팅 열기</b>를 눌러요</span></div>
+      <div><b>2</b><span id="ssStep2">채팅 입력창을 길게 눌러 <b>붙여넣기</b>를 눌러요</span></div>
+      <div><b>3</b><span id="ssStep3">내용을 확인하고 보내기를 눌러요</span></div>
     </div>
     <div class="ss-manual" id="ssManual" hidden>
-      <p class="ss-warn">자동 복사가 안 됐어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+      <p class="ss-warn" id="ssWarn">자동 복사가 안 됐어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
       <textarea id="ssText" readonly aria-label="접수 내용"></textarea>
       <button type="button" class="btn ghost" id="ssCopy">다시 복사하기</button>
     </div>
-    <a class="btn primary" id="ssKakao" href="https://pf.kakao.com/_wYcxhX/chat" target="_blank" rel="noopener">카카오톡 채팅 열기</a>
+    <a class="btn primary ig" id="ssIg" href="https://www.instagram.com/kpost_yw/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+      <span id="ssIgTxt">Instagram DM 보내기</span>
+    </a>
+    <a class="btn ghost" id="ssKakao" href="https://pf.kakao.com/_wYcxhX/chat" target="_blank" rel="noopener">카카오톡 채팅 열기</a>
+    <p class="ss-alt" id="ssAlt" hidden></p>
     <button type="button" class="btn ghost" id="ssClose">닫기</button>
   </div>
 </div>
@@ -1055,6 +1873,7 @@ function splitOneLine(raw){
 /* =====================================================================
    정읍영원우체국 해외배송 견적기 — 화면/동작
    요금·발송조건 데이터와 계산 엔진은 data.js(원본 v3.1에서 그대로 추출) 사용
+   화면 문구·안내문 번역은 i18n.js (한국어 · English · 日本語)
    ===================================================================== */
 (function () {
   'use strict';
@@ -1062,9 +1881,13 @@ function splitOneLine(raw){
   var $ = function (id) { return document.getElementById(id); };
   var RQ = { ok: 0, warn: 1, ask: 2, no: 3 };
   var KAKAO = 'https://pf.kakao.com/_wYcxhX/chat';
+  var IG = 'https://www.instagram.com/kpost_yw/';
+  var I = window.I18N;
+  var t = function (k, v) { return I.t(k, v); };
+  var tr = function (s) { return I.tr(s); };
   var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-  var esc = function (t) {
-    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+  var esc = function (x) {
+    return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   };
@@ -1099,6 +1922,12 @@ function splitOneLine(raw){
     var v = '';
     try { v = (ENDN && ISO[n] && ENDN.of(ISO[n])) || ''; } catch (e) { }
     return (ENC[n] = v);
+  }
+  /* 나라 이름(현재 언어) + 접수용 영문명 */
+  function cnOf(n) { return I.cn(n); }
+  function cname(n) {
+    var c = cnOf(n);
+    return c;
   }
 
   /* ---------- 상태 ---------- */
@@ -1164,7 +1993,7 @@ function splitOneLine(raw){
       var packed = [];
       rs.forEach(function (x) {
         var s = x.out[k], rk = RQ[s.st];
-        (s.notes || []).forEach(function (t) { packed.push({ t: t, item: x.item, rk: rk }); });
+        (s.notes || []).forEach(function (tx) { packed.push({ t: tx, item: x.item, rk: rk }); });
       });
       packed.sort(function (a, b) { return b.rk - a.rk; });
       var notes = [], items = [], seen = {};
@@ -1200,19 +2029,32 @@ function splitOneLine(raw){
 
   var MLAB = { ems: 'EMS', prem: 'EMS 프리미엄', air: '항공소포', sea: '선편소포' };
   var MSHORT = { ems: 'EMS', prem: 'EMS 프리미엄', air: '항공', sea: '선편' };
+  function mlab(k) {
+    if (I.lang === 'kr') return MLAB[k] || k;
+    return (I.lang === 'ja'
+      ? { ems: 'EMS', prem: 'EMSプレミアム', air: '航空小包', sea: '船便小包' }
+      : { ems: 'EMS', prem: 'EMS Premium', air: 'Air parcel', sea: 'Sea mail' })[k] || k;
+  }
+  function mshort(k) {
+    if (I.lang === 'kr') return MSHORT[k] || MLAB[k] || k;
+    return (I.lang === 'ja'
+      ? { ems: 'EMS', prem: 'EMSプレミアム', air: '航空', sea: '船便' }
+      : { ems: 'EMS', prem: 'EMS Premium', air: 'Air', sea: 'Sea' })[k] || k;
+  }
   function daysText(s) {
-    if (s.key === 'sea') return '배로 1~3개월';
-    if (s.days) return '보통 ' + s.days[0] + '~' + s.days[1] + '일';
-    if (s.key === 'prem') return '빠른 특송';
-    return '기간은 문의';
+    if (s.key === 'sea') return t('s4.days.sea');
+    if (s.days) return t('s4.days.range', { a: s.days[0], b: s.days[1] });
+    if (s.key === 'prem') return t('s4.days.fast');
+    return t('s4.days.ask');
   }
   function weightLine(Q, s) {
     var vol = Q.vol, kg = Q.kg;
-    if (s.key === 'sea') return '선편은 실중량 ' + (kg || 0) + 'kg으로만 계산해요(부피무게 미적용)';
-    if (!vol) return kg ? '실중량 ' + kg + 'kg' : '상자 크기를 알려주시면 더 정확해져요';
+    if (s.key === 'sea') return t('s4.w.sea', { kg: num(kg || 0) });
+    if (!vol) return kg ? t('s4.w.kg', { kg: num(kg) }) : t('s4.w.unknown');
     var big = Math.ceil(vol * 100) / 100;
-    if (!kg) return '부피무게 약 ' + big + 'kg (상자 크기로 계산)';
-    return '실중량 ' + kg + 'kg · 부피무게 약 ' + big + 'kg → ' + (kg >= big ? '실중량 ' + kg + 'kg' : '부피무게 ' + big + 'kg') + ' 적용';
+    if (!kg) return t('s4.w.vol', { v: num(big) });
+    var applied = kg >= big ? t('s4.w.applied.kg', { kg: num(kg) }) : t('s4.w.applied.vol', { v: num(big) });
+    return t('s4.w.both', { kg: num(kg), v: num(big), applied: applied });
   }
 
   /* ---------- 이동 ---------- */
@@ -1258,14 +2100,14 @@ function splitOneLine(raw){
     var bar = $('bar'), inner = $('barInner');
     if (S.step === 2) {
       bar.classList.add('on');
-      inner.innerHTML = '<button type="button" class="btn primary" id="nx2"' + (S.items.length ? '' : ' disabled') + '>다음 · 상자 고르기</button>';
+      inner.innerHTML = '<button type="button" class="btn primary" id="nx2"' + (S.items.length ? '' : ' disabled') + '>' + esc(t('s2.next')) + '</button>';
     } else if (S.step === 3) {
       bar.classList.add('on');
-      inner.innerHTML = '<button type="button" class="btn primary" id="nx3">다음 · 요금 보기</button>';
+      inner.innerHTML = '<button type="button" class="btn primary" id="nx3">' + esc(t('s3.next')) + '</button>';
     } else if (S.step === 5) {
       bar.classList.add('on');
       inner.innerHTML = '<button type="button" class="btn primary" id="send">' +
-        (ASK5 ? '확인 요청 내용 복사하고 카카오톡 보내기' : '접수 내용 복사하고 카카오톡 보내기') + '</button>';
+        esc(ASK5 ? t('s5.send.ask') : t('s5.send')) + '</button>';
     } else {
       bar.classList.remove('on');
       inner.innerHTML = '';
@@ -1283,27 +2125,32 @@ function splitOneLine(raw){
   function matches(q, text) {
     q = norm(q);
     if (!q) return true;
-    var t = norm(text);
-    if (t.indexOf(q) >= 0) return true;
-    return /^[ㄱ-ㅎ]+$/.test(q) && cho(t).indexOf(q) >= 0;
+    var x = norm(text);
+    if (x.indexOf(q) >= 0) return true;
+    return /^[ㄱ-ㅎ]+$/.test(q) && cho(x).indexOf(q) >= 0;
+  }
+  function searchBlob(n) {
+    var a = I.cnSearch(n);
+    return n + ' ' + (ALIAS[n] || '') + ' ' + a.en + ' ' + a.ja + ' ' + a.iso;
   }
   function countryList(q) {
     var cq = norm(q);
     if (!cq) {
       var head = QUICK.slice();
-      NAMES.forEach(function (n) { if (head.indexOf(n) < 0) head.push(n); });
-      return head;
+      var rest = NAMES.filter(function (n) { return head.indexOf(n) < 0; });
+      if (I.lang !== 'kr') {
+        rest = rest.slice().sort(function (a, b) { return cnOf(a).localeCompare(cnOf(b), I.lang === 'ja' ? 'ja' : 'en'); });
+      }
+      return head.concat(rest);
     }
-    var list = NAMES.filter(function (n) {
-      return matches(q, n + ' ' + (ALIAS[n] || '') + ' ' + ENN(n));
-    });
+    var list = NAMES.filter(function (n) { return matches(q, searchBlob(n)); });
     if (cq) {
       var sc = function (n) {
-        var t = norm(n);
-        if (t === cq) return 4;
-        if (t.indexOf(cq) === 0) return 3;
+        var t1 = norm(I.cn(n)), t2 = norm(ENN(n)), t3 = norm(I.cnSearch(n).ja);
+        if (t1 === cq || t2 === cq) return 4;
+        if (t1.indexOf(cq) === 0 || t2.indexOf(cq) === 0 || t3.indexOf(cq) === 0) return 3;
         if ((ALIAS[n] || '').toLowerCase().split(' ').indexOf(cq) >= 0) return 3;
-        if (ENN(n).toLowerCase().indexOf(cq) === 0) return 2;
+        if (n === cq) return 4;
         return 1;
       };
       list = list.sort(function (a, b) { return sc(b) - sc(a) || a.localeCompare(b, 'ko'); });
@@ -1315,7 +2162,7 @@ function splitOneLine(raw){
     var list = countryList(qc.value);
     $('qcx').classList.toggle('on', !!qc.value);
     if (!list.length) {
-      clist.innerHTML = '<li class="empty">찾는 나라가 없어요. 카카오톡으로 물어봐 주세요.</li>';
+      clist.innerHTML = '<li class="empty">' + esc(t('s1.empty')) + '</li>';
       return;
     }
     var expand = !!qc.value || showAll;
@@ -1323,16 +2170,16 @@ function splitOneLine(raw){
     var h = shown.map(function (n) {
       var sel = n === S.country;
       return '<li role="option" aria-selected="' + sel + '">' +
-        '<button type="button" data-c="' + esc(n) + '">' + flag(n) + '<b>' + esc(n) + '</b>' + (sel ? '<small>선택됨</small>' : '') + '</button></li>';
+        '<button type="button" data-c="' + esc(n) + '">' + flag(n) + '<b>' + esc(cnOf(n)) + '</b>' + (sel ? '<small>' + esc(t('s1.selected')) + '</small>' : '') + '</button></li>';
     }).join('');
     if (!expand && list.length > shown.length) {
-      h += '<li class="allli"><button type="button" id="allBtn">모든 나라 보기 (' + list.length + ')</button></li>';
+      h += '<li class="allli"><button type="button" id="allBtn">' + esc(t('s1.all', { n: list.length })) + '</button></li>';
     }
     clist.innerHTML = h;
   }
   function renderQuick() {
     $('quick').innerHTML = QUICK.map(function (n) {
-      return '<button type="button" class="chip" data-c="' + esc(n) + '" aria-pressed="' + (n === S.country) + '">' + flag(n) + esc(n) + '</button>';
+      return '<button type="button" class="chip" data-c="' + esc(n) + '" aria-pressed="' + (n === S.country) + '">' + flag(n) + esc(cnOf(n)) + '</button>';
     }).join('');
   }
   function pickCountry(n) {
@@ -1341,7 +2188,7 @@ function splitOneLine(raw){
     renderQuick();
     renderCountries();
     var code = P5TEL[n] || '+1';
-    if ($('fCc')) $('fCc').value = code;
+    if ($('fCc')) { buildCC(); $('fCc').value = code; }
     updateSteps();
     setTimeout(function () { if (S.step === 1) go(2); else updateSteps(); }, 140);
   }
@@ -1357,10 +2204,20 @@ function splitOneLine(raw){
   });
 
   /* ---------- 2단계: 물건 ---------- */
-  function itemLabel(name) {
-    var m = /^(.*?)\s*\((.*)\)$/.exec(name);
+  function itemLabel(id) {
+    var x = I.item(id);
+    if (x) return '<span>' + esc(x.name) + (x.sub ? '<i>' + esc(x.sub) + '</i>' : '') + '</span>';
+    var nm = '';
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) nm = ITEMS[i].name;
+    var m = /^(.*?)\s*\((.*)\)$/.exec(nm);
     if (m && m[1]) return '<span>' + esc(m[1]) + '<i>' + esc(m[2]) + '</i></span>';
-    return '<span>' + esc(name) + '</span>';
+    return '<span>' + esc(nm) + '</span>';
+  }
+  function itemName(id) {
+    var x = I.item(id);
+    if (x) return x.name;
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i].name.replace(/\s*\(.*$/, '');
+    return id;
   }
   function josaReul(w) {
     var c = String(w).charCodeAt(String(w).length - 1) - 0xAC00;
@@ -1371,21 +2228,26 @@ function splitOneLine(raw){
       var on = S.items.indexOf(i.id) >= 0;
       return '<button type="button" class="tile" data-i="' + i.id + '" aria-pressed="' + on + '">' +
         '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ITEM_ICON[i.id] + '</svg>' +
-        itemLabel(i.name) + '</button>';
+        itemLabel(i.id) + '</button>';
     }).join('');
     var note = $('itemNote');
     if (S.items.length) {
-      var names = S.items.map(function (id) {
-        for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i].name.replace(/\s*\(.*$/, '');
-        return id;
-      });
+      var names = S.items.map(itemName);
       note.hidden = false;
-      note.innerHTML = '<span aria-hidden="true">🧺</span><span><b>' + esc(names.join(' · ')) + '</b>' +
-        (names.length > 1 ? ' ' + names.length + '가지를' : josaReul(names[0])) + ' 고르셨어요. 이 물건들로 견적을 내 드려요.</span>';
+      var txt;
+      if (I.lang === 'kr') {
+        txt = names.length > 1
+          ? t('s2.picked.many', { names: esc(names.join(' · ')), n: names.length })
+          : '<b>' + esc(names[0]) + '</b>' + josaReul(names[0]) + ' 고르셨어요. 이 물건들로 견적을 내 드려요.';
+      } else {
+        txt = t('s2.picked', { names: esc(names.join(', ')) });
+      }
+      note.innerHTML = '<span aria-hidden="true">🧺</span><span>' + txt + '</span>';
     } else {
       note.hidden = false;
-      note.innerHTML = '<span aria-hidden="true">👆</span><span>보내실 물건을 하나 이상 골라 주세요. 물건에 따라 보낼 수 있는 방법이 달라져요.</span>';
+      note.innerHTML = '<span aria-hidden="true">👆</span><span>' + esc(t('s2.none')) + '</span>';
     }
+    renderItemSearch();
     renderBar();
     updateSteps();
   }
@@ -1396,13 +2258,59 @@ function splitOneLine(raw){
     renderItems();
   });
 
+  /* 품목 검색: DICT(147개 품목)와 품목 낱말로 종류를 찾아 준다 */
+  function itemHits(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var hits = [];
+    ITEMS.forEach(function (it) {
+      var words = (I.itemWords[it.id] || []).join(' ');
+      if (norm(words).indexOf(nq) >= 0 && hits.indexOf(it.id) < 0) hits.push(it.id);
+    });
+    try {
+      for (var i = 0; i < DICT.length; i++) {
+        var d = DICT[i];
+        if (hits.indexOf(d.item) >= 0) continue;
+        var kws = (d.k || []).join(' ') + ' ' + (d.n || '');
+        if (norm(kws).indexOf(nq) >= 0) hits.push(d.item);
+      }
+    } catch (e) { }
+    return hits.slice(0, 4);
+  }
+  function renderItemSearch() {
+    var box = $('iqRes'), q = $('iq') ? $('iq').value : '';
+    if (!box) return;
+    $('iqx').classList.toggle('on', !!q);
+    if (!q.trim()) { box.hidden = true; box.innerHTML = ''; return; }
+    var hits = itemHits(q);
+    box.hidden = false;
+    if (!hits.length) { box.innerHTML = '<div class="none">' + esc(t('s2.search.none')) + '</div>'; return; }
+    box.innerHTML = hits.map(function (id) {
+      var on = S.items.indexOf(id) >= 0;
+      return '<button type="button" data-iq="' + id + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(itemName(id)) + '</button>';
+    }).join('');
+  }
+  if ($('iq')) {
+    $('iq').addEventListener('input', renderItemSearch);
+    $('iqx').addEventListener('click', function () { $('iq').value = ''; renderItemSearch(); $('iq').focus(); });
+    $('iqRes').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-iq]'); if (!b) return;
+      var id = b.dataset.iq, k = S.items.indexOf(id);
+      if (k < 0) S.items.push(id);
+      renderItems();
+    });
+  }
+
   /* ---------- 3단계: 상자 ---------- */
   function renderBoxes() {
     $('boxes').innerHTML = BOXES.map(function (b) {
       var on = b.id === S.box;
+      var x = I.box(b.id);
+      var nm = x ? x.name : b.name;
+      var ob = x ? x.obj : b.obj;
       return '<button type="button" class="bx" data-b="' + b.id + '" aria-pressed="' + on + '">' +
         BOX_SVG(b.d) +
-        '<span class="bt"><b>' + esc(b.name) + '</b><span>' + esc(b.d ? b.d.join('×') + 'cm · ' + b.obj : b.obj) + '</span></span>' +
+        '<span class="bt"><b>' + esc(nm) + '</b><span>' + esc(b.d ? b.d.join('×') + 'cm · ' + ob : ob) + '</span></span>' +
         '<span class="dot" aria-hidden="true"></span></button>';
     }).join('');
     $('dimsWrap').hidden = S.box !== 'own';
@@ -1413,9 +2321,9 @@ function splitOneLine(raw){
     var d = dimsNow(), vol = volOf(d), kg = kgNow();
     var h = $('kgHint');
     if (vol > 0) {
-      h.innerHTML = '상자 크기로 계산한 부피무게는 약 <b>' + (Math.ceil(vol * 100) / 100) + 'kg</b>이에요. 항공은 실중량과 부피무게 중 무거운 쪽으로 요금을 매겨요.';
+      h.innerHTML = t('s3.hint.vol', { kg: I.num(Math.ceil(vol * 100) / 100) });
     } else {
-      h.innerHTML = '무게를 모르면 비워 두세요. 2kg은 운동화 한 켤레 정도예요.';
+      h.innerHTML = esc(t('s3.hint.none'));
     }
     if (kg > 70) { $('kg').value = '70'; }
   }
@@ -1448,27 +2356,31 @@ function splitOneLine(raw){
   /* ---------- 4단계: 요금 ---------- */
   function noticeTitleOf(nt) {
     for (var i = 0; i < nt.length; i++) {
-      var t = nt[i][1];
-      if (t.indexOf('지연') >= 0) return '배송 지연 안내';
-      if (t.indexOf('관세') >= 0 || t.indexOf('통관') >= 0) return '관세·면세 안내';
+      var x = nt[i][1];
+      if (x.indexOf('지연') >= 0) return t('s4.notice.delay');
+      if (x.indexOf('관세') >= 0 || x.indexOf('통관') >= 0) return t('s4.notice.customs');
     }
-    return '발송 안내';
+    return t('s4.notice.general');
+  }
+  function priceHTML(n) {
+    return I.num(n) + '<small>' + (I.lang === 'en' ? ' ' : '') + I.cur() + '</small>';
   }
   function render4() {
     var Q = quoteAll(), n = Q.n;
-    var bxName = Q.bx.id === 'own' ? '직접 포장' : Q.bx.name;
-    $('crumb').innerHTML = flag(n) + '<b style="color:var(--ink);font-weight:700">' + esc(n) + '</b><span>·</span><span>' +
+    var bxName = Q.bx.id === 'own' ? t('s4.crumb.own') : (I.box(Q.bx.id) ? I.box(Q.bx.id).name : Q.bx.name);
+    $('crumb').innerHTML = flag(n) + '<b style="color:var(--ink);font-weight:700">' + esc(cnOf(n)) + '</b><span>·</span><span>' +
       esc(S.items.map(function (id) { return itemName(id); }).join('·')) + '</span><span>·</span><span>' +
-      esc(bxName) + (Q.kg ? '(' + Q.kg + 'kg)' : '') + '</span>';
+      esc(bxName) + (Q.kg ? (I.lang === 'kr' ? '(' : ' (') + Q.kg + 'kg)' : '') + '</span>';
 
     /* 안내 1줄 접이식 */
     var nt = ENGINE.notices(n);
     var fold = $('noticeFold');
     if (nt.length) {
       fold.hidden = false;
-      $('noticeTitle').innerHTML = flag(n) + ' ' + esc(n) + ' ' + noticeTitleOf(nt) + (nt.length > 1 ? ' 외 ' + (nt.length - 1) + '건' : '');
+      $('noticeTitle').innerHTML = flag(n) + ' ' + esc(cnOf(n)) + ' ' + noticeTitleOf(nt) +
+        (nt.length > 1 ? esc(t('s4.notice.more', { n: nt.length - 1 })) : '');
       $('noticeBody').innerHTML = nt.map(function (a) {
-        return '<div class="al ' + (a[0] === 'no' ? 'n' : 'w') + '"><b>' + esc(a[1]) + '</b><span>' + esc(a[2]) + '</span></div>';
+        return '<div class="al ' + (a[0] === 'no' ? 'n' : 'w') + '"><b>' + esc(I.trLabel(a[1])) + '</b><span>' + esc(tr(a[2])) + '</span></div>';
       }).join('');
     } else { fold.hidden = true; }
 
@@ -1497,16 +2409,16 @@ function splitOneLine(raw){
       if (ask.length) {
         var reasons = [];
         ask.forEach(function (s) {
-          (s.notes || []).forEach(function (t) {
-            var txt = String(t).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
+          (s.notes || []).forEach(function (x) {
+            var txt = String(x).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
             if (txt && !isNoiseNote(txt) && reasons.indexOf(txt) < 0) reasons.push(txt);
           });
         });
         var names = S.items.map(itemName).join(' · ');
         askA.innerHTML = '<div class="alertbox" role="alert">' +
-          '<div class="ab-h"><span class="ab-ic" aria-hidden="true">!</span><div><b>바로 접수되지 않아요</b><span class="ab-sub">우체국 확인이 필요해요</span></div></div>' +
-          '<p class="ab-p">담으신 <b>' + esc(names) + '</b> 때문에 일부 방법은 그대로는 접수되지 않아요. 아래 <b>우체국 확인이 필요한 방법</b>은 요금만 참고로 보여드린 것이고, 확인을 거쳐 접수돼요.</p>' +
-          (reasons.length ? '<ul>' + reasons.slice(0, 2).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+          '<div class="ab-h"><span class="ab-ic" aria-hidden="true">!</span><div><b>' + esc(t('s4.alert.title')) + '</b><span class="ab-sub">' + esc(t('s4.alert.sub')) + '</span></div></div>' +
+          '<p class="ab-p">' + t('s4.alert.p', { names: esc(names) }) + '</p>' +
+          (reasons.length ? '<ul>' + reasons.slice(0, 2).map(function (x) { return '<li>' + esc(tr(x)) + '</li>'; }).join('') + '</ul>' : '') +
           '</div>';
       } else {
         askA.innerHTML = '';
@@ -1522,8 +2434,8 @@ function splitOneLine(raw){
     if (ask.length) {
       h += '<div class="asksec">' +
         '<div class="asksec-h"><span class="ic" aria-hidden="true">!</span><div>' +
-        '<b>우체국 확인이 필요한 방법 ' + ask.length + '가지</b>' +
-        '<span class="d">아래 요금은 참고용이에요 · 확인 후에 접수돼요</span>' +
+        '<b>' + esc(t('s4.asksec.title', { n: ask.length })) + '</b>' +
+        '<span class="d">' + esc(t('s4.asksec.d')) + '</span>' +
         '</div></div>';
       ask.forEach(function (s) { h += cardHTML(s, Q, false, ''); });
       h += '</div>';
@@ -1534,18 +2446,18 @@ function splitOneLine(raw){
     if (no.length) {
       nf.hidden = false;
       nf.open = true;
-      $('noTitle').textContent = '지금은 보낼 수 없는 방법 ' + no.length + '가지 · ' +
-        no.map(function (s) { return MLAB[s.key]; }).join(', ');
+      $('noTitle').textContent = t('s4.no.title', { n: no.length, list: no.map(function (s) { return mlab(s.key); }).join(', ') });
       $('noBody').innerHTML = no.map(function (s) {
         var lines = [];
-        (s.notes || []).forEach(function (t, i) {
-          var txt = String(t).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
+        (s.notes || []).forEach(function (x, i) {
+          var txt = String(x).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
           if (!txt || isNoiseNote(txt)) return;
           var who = (s.noteItems && s.noteItems[i] && S.items.length > 1) ? itemName(s.noteItems[i]) + ': ' : '';
-          if (lines.indexOf(who + txt) < 0) lines.push(who + txt);
+          var lineTxt = who + tr(txt);
+          if (lines.indexOf(lineTxt) < 0) lines.push(lineTxt);
         });
-        if (!lines.length) lines.push('이 나라로는 접수가 어려워요.');
-        return '<div class="al n"><b>' + esc(MLAB[s.key]) + '</b><span>' + lines.map(esc).join('<br>') + '</span></div>';
+        if (!lines.length) lines.push(t('s4.no.none'));
+        return '<div class="al n"><b>' + esc(mlab(s.key)) + '</b><span>' + lines.map(function (x) { return esc(x); }).join('<br>') + '</span></div>';
       }).join('');
     } else { nf.hidden = true; nf.open = false; }
   }
@@ -1554,8 +2466,8 @@ function splitOneLine(raw){
   function reasonGroups(list) {
     var groups = [], idx = {};
     list.forEach(function (s) {
-      (s.notes || []).forEach(function (t) {
-        var txt = String(t).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').replace(/\s+/g, ' ').trim();
+      (s.notes || []).forEach(function (x) {
+        var txt = String(x).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').replace(/\s+/g, ' ').trim();
         if (!txt || isNoiseNote(txt)) return;
         if (!(txt in idx)) { idx[txt] = groups.length; groups.push({ t: txt, m: [] }); }
         var g = groups[idx[txt]];
@@ -1576,34 +2488,32 @@ function splitOneLine(raw){
       });
       if (!noM.length && !askM.length && !warnM.length) return;
       var chips = '';
-      if (noM.length) chips += '<span class="itag no">' + esc(noM.map(function (s) { return MLAB[s.key]; }).join('·')) + ' 불가</span>';
-      if (askM.length) chips += '<span class="itag ask">우체국 확인 필요</span>';
-      if (!noM.length && !askM.length && warnM.length) chips += '<span class="itag warn">접수 전 확인</span>';
+      if (noM.length) chips += '<span class="itag no">' + esc(t('s4.itag.no', { list: noM.map(function (s) { return mlab(s.key); }).join('·') })) + '</span>';
+      if (askM.length) chips += '<span class="itag ask">' + esc(t('s4.itag.ask')) + '</span>';
+      if (!noM.length && !askM.length && warnM.length) chips += '<span class="itag warn">' + esc(t('s4.itag.warn')) + '</span>';
       var lines = reasonGroups(noM.concat(askM)).slice(0, 3).map(function (g) {
         var hasLab = g.m.some(function (k) { return g.t.indexOf(MLAB[k]) >= 0; });
-        var lab = hasLab ? '' : '<b>' + esc(g.m.map(function (k) { return MSHORT[k] || MLAB[k]; }).join('·')) + '</b> ';
-        return lab + esc(g.t);
+        var lab = hasLab ? '' : '<b>' + esc(g.m.map(function (k) { return mshort(k); }).join('·')) + '</b> ';
+        var body = tr(g.t);
+        /* 번역문 뒤에 붙는 " — restricted items: ..." 형태는 라벨과 겹치므로 그대로 둔다 */
+        return lab + esc(body);
       }).join('<br>');
       rows += '<li><div class="is-t"><b>' + esc(itemName(p.item)) + '</b>' + chips + '</div>' +
         (lines ? '<p class="is-p">' + lines + '</p>' : '') + '</li>';
     });
     if (!rows) return '';
-    return '<div class="itemsum"><div class="is-h">품목별 제한·확인 사항</div><ul>' + rows + '</ul></div>';
-  }
-  function itemName(id) {
-    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i].name.replace(/\s*\(.*$/, '');
-    return id;
+    return '<div class="itemsum"><div class="is-h">' + esc(t('s4.itemsum.title')) + '</div><ul>' + rows + '</ul></div>';
   }
   /* 요금 계산용 안내(유류할증료·부피무게 등)는 사유에서 뺀다 */
-  function isNoiseNote(t) {
-    return /유류할증료|실제 무게로만|일부 지역은 배달이|일부 지역은 서비스/.test(String(t));
+  function isNoiseNote(x) {
+    return /유류할증료|실제 무게로만|일부 지역은 배달이|일부 지역은 서비스/.test(String(x));
   }
   /* 카드에 담긴 첫 번째 확인 사유 (문장 그대로) */
   function askReasonOf(s) {
     if (!s || !s.notes) return '';
     for (var i = 0; i < s.notes.length; i++) {
-      var t = String(s.notes[i]).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
-      if (t && !isNoiseNote(t)) return t;
+      var x = String(s.notes[i]).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '').trim();
+      if (x && !isNoiseNote(x)) return x;
     }
     return '';
   }
@@ -1612,69 +2522,73 @@ function splitOneLine(raw){
     var isAsk = s.st === 'ask';
     var price, plab = '';
     if (priced && s.ref) {
-      plab = '<div class="plab asklab">참고 금액</div>';
-      price = '<div class="pre ref">' + won(s.total) + '<small>원</small></div><div class="win warnc">바로 접수되는 금액이 아니에요 · 확인 후 정해져요</div>';
+      plab = '<div class="plab asklab">' + esc(t('s4.reflab')) + '</div>';
+      price = '<div class="pre ref">' + priceHTML(s.total) + '</div><div class="win warnc">' + esc(t('s4.refnote')) + '</div>';
     } else if (priced && s.dtotal != null && s.dtotal < s.total) {
-      plab = '<div class="plab">인터넷 사전접수 할인가</div>';
-      price = '<div class="pre">' + won(s.dtotal) + '<small>원</small></div><div class="win">우체국 창구에서 바로 접수하면 ' + won(s.total) + '원</div>';
+      plab = '<div class="plab">' + esc(t('s4.disclab')) + '</div>';
+      price = '<div class="pre">' + priceHTML(s.dtotal) + '</div><div class="win">' + esc(t('s4.counter', { n: I.money(s.total) })) + '</div>';
     } else if (priced) {
-      price = '<div class="pre">' + won(s.total) + '<small>원</small></div><div class="win">사전접수 할인이 없는 방법이에요 · 창구 요금과 같아요</div>';
+      price = '<div class="pre">' + priceHTML(s.total) + '</div><div class="win">' + esc(t('s4.nodisc')) + '</div>';
     } else {
-      price = '<div class="pre ask">요금 문의</div><div class="win">담은 물건 때문에 보낼 수 있는지 확인이 필요해요</div>';
+      price = '<div class="pre ask">' + esc(t('s4.askprice')) + '</div><div class="win">' + esc(t('s4.askprice2')) + '</div>';
     }
 
     var bdg = '';
-    if (s.key === 'ems' && s.st !== 'ask') bdg += '<span class="bdg">가장 빠름</span>';
-    if (cheapKey && cheapKey === s.key && s.key !== 'ems') bdg += '<span class="bdg g">가장 저렴</span>';
-    if (s.st === 'ask') bdg = '<span class="bdg askb">우체국 확인 필요</span>';
-    else if (s.st === 'warn' && s.key !== 'ems') bdg += '<span class="bdg warnb">접수 전 확인</span>';
+    if (s.key === 'ems' && s.st !== 'ask') bdg += '<span class="bdg">' + esc(t('s4.bdg.fast')) + '</span>';
+    if (cheapKey && cheapKey === s.key && s.key !== 'ems') bdg += '<span class="bdg g">' + esc(t('s4.bdg.cheap')) + '</span>';
+    if (s.st === 'ask') bdg = '<span class="bdg askb">' + esc(t('s4.bdg.ask')) + '</span>';
+    else if (s.st === 'warn' && s.key !== 'ems') bdg += '<span class="bdg warnb">' + esc(t('s4.bdg.warn')) + '</span>';
 
-    var tag = s.key === 'prem' ? 'FedEx 제휴' : s.key === 'air' ? '비행기 소포' : '';
+    var tag = s.key === 'prem' ? t('s4.tag.prem') : s.key === 'air' ? t('s4.tag.air') : '';
     var sub = [tag, daysText(s)].filter(Boolean).join(' · ');
 
     var save = '';
     if (priced && !s.ref && s.dtotal != null && s.dtotal < s.total) {
-      save = '<div class="save">🎁 상자값 0원 + 사전접수 5% 할인 = ' + won(s.total - s.dtotal) + '원 절약</div>';
+      save = '<div class="save">' + esc(t('s4.save.disc', { n: I.num(s.total - s.dtotal) })) + '</div>';
     } else if (priced && !s.ref) {
-      save = '<div class="save">🎁 상자값 0원 · 우체국 상자는 서비스로 드려요</div>';
+      save = '<div class="save">' + esc(t('s4.save.box')) + '</div>';
     }
 
     var facts = [];
-    if (isAsk) facts.push('이 방법은 담으신 물건 때문에 <b>우체국 확인이 먼저</b> 필요해요. 확인 결과에 따라 접수 여부와 요금이 정해져요.');
+    if (isAsk) facts.push(t('s4.fact.ask'));
     if (s.fee != null) {
-      var bits = ['<b>' + won(s.fee) + '원</b>'];
-      if (s.sur) bits.push('추가운송수수료 <b>' + won(s.sur) + '원</b>');
-      bits.push('상자 <b>0원</b>');
-      facts.push('요금 구성: ' + bits.join(' + ') + ' = <b>' + won(s.total) + '원</b>');
-      if (s.dtotal != null && s.dtotal < s.total) facts.push('인터넷 사전접수 5% 할인 − <b>' + won(s.total - s.dtotal) + '원</b>');
-      if (s.rate) facts.push('요금이 30만원을 넘어 자동 감액 ' + Math.round(s.rate * 100) + '%' + (s.dtotal != null ? ' (사전접수 ' + Math.round((s.rate + 0.05) * 100) + '%)' : ''));
+      var cur = I.cur();
+      var sp = I.lang === 'en' ? ' ' : '';
+      var money = function (v) { return '<b>' + I.num(v) + sp + esc(cur) + '</b>'; };
+      if (s.sur) facts.push(t('s4.fact.comp', { fee: money(s.fee), sur: money(s.sur), box: '0' + sp + cur, total: I.num(s.total) + sp + cur }));
+      else facts.push(t('s4.fact.comp.simple', { fee: money(s.fee), box: '0' + sp + cur, total: I.num(s.total) + sp + cur }));
+      if (s.dtotal != null && s.dtotal < s.total) facts.push(t('s4.fact.save', { n: I.num(s.total - s.dtotal) + sp + cur }));
+      if (s.rate) facts.push(t('s4.fact.rate', { a: Math.round(s.rate * 100), b: s.dtotal != null ? t('s4.fact.rate.b', { b: Math.round((s.rate + 0.05) * 100) }) : '' }));
     }
-    facts.push('무게 계산: ' + weightLine(Q, s));
-    facts.push('예상 소요일: ' + daysText(s));
-    facts.push('보상: 파손·분실 때 세관신고서에 적은 물건 값 기준 · EMS·소포는 최대 40 SDR + 1kg당 4.5 SDR (1 SDR 약 2,012원)');
+    facts.push(t('s4.fact.weight', { t: weightLine(Q, s) }));
+    facts.push(t('s4.fact.days', { t: daysText(s) }));
+    facts.push(t('s4.fact.insure'));
 
     var notes = '';
-    (s.notes || []).forEach(function (t, i) {
-      var txt = String(t).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '');
+    (s.notes || []).forEach(function (x, i) {
+      var txt = String(x).replace(/\((EMS|소포|EMS 프리미엄) 기준\)/g, '');
       if (!txt) return;
-      if (isNoiseNote(txt)) { facts.push(txt); return; }
+      if (isNoiseNote(txt)) { facts.push(esc(tr(txt))); return; }
       var who = (s.noteItems && s.noteItems[i] && S.items.length > 1) ? '<b>' + esc(itemName(s.noteItems[i])) + '</b> · ' : '';
-      notes += '<p class="note' + ((s.st === 'warn' || isAsk) && !notes ? ' w' : '') + '">' + who + esc(txt) + '</p>';
+      notes += '<p class="note' + ((s.st === 'warn' || isAsk) && !notes ? ' w' : '') + '">' + who + esc(tr(txt)) + '</p>';
     });
 
     /* 사유 문구가 따로 없을 때만 일반 경고 줄을 넣는다 (같은 말 반복 방지) */
     var asknote = (isAsk && !notes)
-      ? '<div class="asknote"><span class="an-ic" aria-hidden="true">!</span><span>담으신 물건 때문에 <b>바로 접수되지 않아요</b>. 우체국 확인을 거쳐 접수돼요.</span></div>'
+      ? '<div class="asknote"><span class="an-ic" aria-hidden="true">!</span><span>' + tHtml('s4.asknote') + '</span></div>'
       : '';
-    var goLabel = isAsk ? '확인 후 접수 문의하기' : '이 방법으로 접수하기';
+    var goLabel = isAsk ? t('s4.go.ask') : t('s4.go.now');
     return '<article class="card' + (hero ? ' hero' : '') + (isAsk ? ' askc' : s.st === 'warn' ? ' warnc2' : '') + '">' +
-      '<div class="chd"><div><h3>' + esc(MLAB[s.key]) + '</h3><p>' + esc(sub) + '</p></div><div class="bdgs">' + bdg + '</div></div>' +
+      '<div class="chd"><div><h3>' + esc(mlab(s.key)) + '</h3><p>' + esc(sub) + '</p></div><div class="bdgs">' + bdg + '</div></div>' +
       plab + price + asknote + save + notes +
-      '<button type="button" class="go' + (isAsk ? ' ask' : '') + '" data-go="' + s.key + '">' + goLabel + ' →</button>' +
-      '<details class="more"><summary>상세 계산 보기 <span class="car">▾</span></summary><div class="mb">' +
+      '<button type="button" class="go' + (isAsk ? ' ask' : '') + '" data-go="' + s.key + '">' + esc(goLabel) + ' →</button>' +
+      '<details class="more"><summary>' + esc(t('s4.more')) + ' <span class="car">▾</span></summary><div class="mb">' +
       '<ul class="facts">' + facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
       '</div></details></article>';
   }
+  /* 사전 문구 중 <b> 가 들어간 것 */
+  function tHtml(k, v) { return I.t(k, v); }
+
   document.getElementById('cards').addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]');
     if (!b) return;
@@ -1686,27 +2600,35 @@ function splitOneLine(raw){
   function quoteText() {
     var Q = quoteAll(), n = Q.n, bx = Q.bx;
     var L = '━━━━━━━━━━━━';
-    var t = '[정읍영원우체국 해외배송 견적]\n' + L + '\n';
-    t += '📍 ' + n + (ENN(n) ? ' (' + ENN(n) + ')' : '') + '\n';
-    t += '📦 ' + (bx.d ? bx.name + ' 상자 ' + bx.d.join('×') + 'cm' : '직접 포장 ' + Q.dims.join('×') + 'cm') + ' · 약 ' + (Q.kg || 0) + 'kg\n';
-    t += '🛍 ' + S.items.map(itemName).join(', ') + '\n\n';
+    var out = '';
+    out += t('qs.title') + '\n' + L + '\n';
+    out += '📍 ' + cnOf(n) + (I.lang === 'kr' && ENN(n) ? ' (' + ENN(n) + ')' : (I.lang !== 'kr' ? ' (' + n + ')' : '')) + '\n';
+    var bxTxt = bx.d
+      ? (I.box(bx.id) ? I.box(bx.id).name : bx.name) + t('qs.box') + bx.d.join('×') + 'cm'
+      : t('qs.own') + ' ' + Q.dims.join('×') + 'cm';
+    out += '📦 ' + bxTxt + ' · ' + (I.lang === 'kr' ? '약 ' : I.lang === 'ja' ? '約 ' : 'about ') + (Q.kg || 0) + 'kg\n';
+    out += '🛍 ' + S.items.map(itemName).join(', ') + '\n\n';
     Q.out.forEach(function (s) {
       var m = methodOf(Q, s.key);
       var r = (m && (m.st === 'ask' || m.ref)) ? askReasonOf(m) : '';
       if (r) {
-        t += '· ' + MLAB[s.key] + '  [우체국 확인 필요]' + (m.total != null ? ' 참고 ' + won(m.total) + '원' : '') + '\n';
-        t += '   ↳ ' + r + '\n';
+        out += '· ' + mlab(s.key) + '  ' + t('cs.ask') + (m.total != null ? ' ' + I.money(m.total) : '') + '\n';
+        out += '   ↳ ' + tr(r) + '\n';
       } else if (m.total != null) {
-        t += '· ' + MLAB[s.key] + '  ' + (m.dtotal != null && m.dtotal < m.total ? '사전접수 ' + won(m.dtotal) + '원 (창구 ' + won(m.total) + '원)' : won(m.total) + '원') + ' · ' + daysText(m) + '\n';
+        out += '· ' + mlab(s.key) + '  ' + (m.dtotal != null && m.dtotal < m.total
+          ? t('cs.pre') + ' ' + I.money(m.dtotal) + ' (' + t('cs.counter') + ' ' + I.money(m.total) + ')'
+          : I.money(m.total)) + ' · ' + daysText(m) + '\n';
       }
     });
-    t += '\n' + L + '\n표시 요금은 인터넷우체국 사전접수 기준 예상 금액이에요. 접수할 때 확정돼요.\n';
+    out += '\n' + L + '\n' + t('cs.foot') + '\n';
     if (Q.out.some(function (s) { var m = methodOf(Q, s.key); return m && (m.st === 'ask' || m.ref); })) {
-      t += '[우체국 확인 필요] 표시된 방법은 요금이 참고용이고, 확인 후에 접수돼요.\n';
+      out += t('cs.foot.ask') + '\n';
     }
-    return t;
+    return out;
   }
-  $('copyQuote').addEventListener('click', function () { copyText(quoteText()).then(function (okv) { toast(okv ? '견적을 복사했어요' : '복사가 안 됐어요. 견적을 직접 선택해 복사해 주세요'); }); });
+  $('copyQuote').addEventListener('click', function () {
+    copyText(quoteText()).then(function (okv) { toast(okv ? t('t.quoteCopied') : t('t.quoteFail')); });
+  });
 
   /* ---------- 5단계: 접수 ---------- */
   function render5() {
@@ -1715,32 +2637,33 @@ function splitOneLine(raw){
     var bx = Q.bx;
     var isAsk = !!(m && (m.st === 'ask' || m.ref));
     ASK5 = isAsk;
-    var priceTxt = m.total == null ? '요금 문의'
-      : isAsk ? '참고 ' + won(m.dtotal != null && m.dtotal < m.total ? m.dtotal : m.total) + '원'
-        : '약 ' + won(m.dtotal != null && m.dtotal < m.total ? m.dtotal : m.total) + '원';
+    var priceTxt = m.total == null ? t('s4.askprice')
+      : isAsk ? t('s5.priceref', { n: I.money(m.dtotal != null && m.dtotal < m.total ? m.dtotal : m.total) })
+        : t('s5.priceapprox', { n: I.money(m.dtotal != null && m.dtotal < m.total ? m.dtotal : m.total) });
+    var bxName = bx.id === 'own' ? t('s4.crumb.own') : (I.box(bx.id) ? I.box(bx.id).name : bx.name);
     $('sumbar').innerHTML =
       '<div class="sl1">' + flag(S.country) +
-      '<b>' + esc(S.country) + '</b><span class="sep">·</span>' +
-      '<span class="t">' + esc(MLAB[m.key]) + '</span>' +
-      (isAsk ? '<span class="wflag">확인 필요</span>' : '') +
-      '<button type="button" class="chg" id="chg">변경</button></div>' +
-      '<div class="sl2"><span class="t">' + esc(bx.id === 'own' ? '직접 포장' : bx.name) + (Q.kg ? '(' + Q.kg + 'kg)' : '') + '</span>' +
-      '<span class="sep">·</span><span class="t">' + priceTxt + '</span></div>';
+      '<b>' + esc(cnOf(S.country)) + '</b><span class="sep">·</span>' +
+      '<span class="t">' + esc(mlab(m.key)) + '</span>' +
+      (isAsk ? '<span class="wflag">' + esc(t('s5.needcheck')) + '</span>' : '') +
+      '<button type="button" class="chg" id="chg">' + esc(t('s5.change')) + '</button></div>' +
+      '<div class="sl2"><span class="t">' + esc(bxName) + (Q.kg ? '(' + Q.kg + 'kg)' : '') + '</span>' +
+      '<span class="sep">·</span><span class="t">' + esc(priceTxt) + '</span></div>';
     $('chg').addEventListener('click', function () { go(4); });
     var a5 = $('askStep5');
     if (a5) {
       var rr = (m && (isAsk || m.st === 'warn')) ? askReasonOf(m) : '';
       a5.innerHTML = isAsk
         ? '<div class="alertbox sm" role="alert">' +
-          '<div class="ab-h"><span class="ab-ic" aria-hidden="true">!</span><div><b>우체국 확인이 필요한 접수예요</b></div></div>' +
-          '<p class="ab-p">이 내용은 <b>바로 접수되는 것이 아니라 확인 요청</b>이에요. 우체국에서 확인한 뒤 접수 여부와 요금이 정해져요.</p>' +
-          (rr ? '<ul><li>' + esc(rr) + '</li></ul>' : '') +
+          '<div class="ab-h"><span class="ab-ic" aria-hidden="true">!</span><div><b>' + esc(t('s5.alert.ask')) + '</b></div></div>' +
+          '<p class="ab-p">' + I.t('s5.alert.askp') + '</p>' +
+          (rr ? '<ul><li>' + esc(tr(rr)) + '</li></ul>' : '') +
           '</div>'
         : (rr
           ? '<div class="alertbox sm" role="alert">' +
-            '<div class="ab-h"><span class="ab-ic" aria-hidden="true">!</span><div><b>접수 전에 확인할 사항이 있어요</b></div></div>' +
-            '<p class="ab-p">아래 조건에 맞아야 접수돼요. 조건이 맞지 않으면 접수가 취소될 수 있어요.</p>' +
-            '<ul><li>' + esc(rr) + '</li></ul>' +
+            '<div class="ab-h"><span class="ab-ic" aria-hidden="true">!</span><div><b>' + esc(t('s5.alert.warn')) + '</b></div></div>' +
+            '<p class="ab-p">' + esc(t('s5.alert.warnp')) + '</p>' +
+            '<ul><li>' + esc(tr(rr)) + '</li></ul>' +
             '</div>'
           : '');
     }
@@ -1751,15 +2674,15 @@ function splitOneLine(raw){
   function updateHints() {
     var r = P5RC[S.country] || {};
     var stL = $('lState');
-    stL.textContent = r.stName || '주 / 도';
-    if (r.stReq) stL.innerHTML = (r.stName || '주 / 도') + '<em>필수</em>';
+    var stName = r.stName ? I.trStName(r.stName) : t('s5.state');
+    if (r.stReq) stL.innerHTML = esc(stName) + '<em>' + esc(t('s5.required')) + '</em>';
+    else stL.textContent = stName;
     $('fState').placeholder = r.st === 'US' ? 'CA' : r.st === 'CA' ? 'ON' : r.st === 'AU' ? 'NSW' : '';
     $('fZip').placeholder = r.zipHint ? r.zipHint.replace(/^.*?\(예: /, '').replace(/\).*$/, '') : '';
     /* 우편번호 자판: 영문이 들어가는 나라(영국·캐나다 등)는 텍스트 자판, 숫자만 쓰는 나라만 숫자 자판 */
     var zel = $('fZip');
     if (zel) {
       var zsrc = r.zip ? String(r.zip.source || '') : '';
-      /* 패턴 문자열의 \d·\s 같은 이스케이프를 걷어낸 뒤 진짜 영문자를 쓰는지 본다 */
       var zplain = zsrc.replace(/\\[dDsSbB]/g, '').replace(/\\[wW]/g, 'A');
       var hasAlpha = !zsrc || /[A-Za-z]/.test(zplain);
       zel.setAttribute('inputmode', hasAlpha ? 'text' : 'numeric');
@@ -1767,14 +2690,14 @@ function splitOneLine(raw){
       zel.setAttribute('autocorrect', 'off');
       zel.setAttribute('enterkeyhint', 'done');
     }
-    $('aHint').innerHTML = '도로명·건물명을 영문으로 넣어 주세요. 지도에 있는 ' + esc(S.country) + ' 주소를 찾아 칸에 채워 드려요.';
+    $('aHint').innerHTML = esc(t('s5.addr.hint2', { country: cnOf(S.country) }));
   }
-  function setTab(t) {
-    S.tab = t;
-    $('tabA').setAttribute('aria-selected', t === 'search');
-    $('tabB').setAttribute('aria-selected', t === 'paste');
-    $('panelA').hidden = t !== 'search';
-    $('panelB').hidden = t !== 'paste';
+  function setTab(x) {
+    S.tab = x;
+    $('tabA').setAttribute('aria-selected', x === 'search');
+    $('tabB').setAttribute('aria-selected', x === 'paste');
+    $('panelA').hidden = x !== 'search';
+    $('panelB').hidden = x !== 'paste';
   }
   $('tabA').addEventListener('click', function () { setTab('search'); });
   $('tabB').addEventListener('click', function () { setTab('paste'); });
@@ -1789,7 +2712,7 @@ function splitOneLine(raw){
       seen[c] = 1; opts.push([c, n]);
     });
     $('fCc').innerHTML = opts.map(function (o) {
-      return '<option value="' + esc(o[0]) + '">' + esc(o[0]) + ' ' + esc(o[1]) + '</option>';
+      return '<option value="' + esc(o[0]) + '">' + esc(o[0] + ' ' + cnOf(o[1])) + '</option>';
     }).join('');
     $('fCc').value = P5TEL[S.country] || '+1';
   }
@@ -1812,41 +2735,36 @@ function splitOneLine(raw){
     if (hn && String(st).toLowerCase().indexOf(String(p.housenumber)) === 0) return st;
     return (hn + st).trim();
   }
-  function addrLine(a) {
-    var s = [a.a1, a.city, a.state, a.zip].filter(Boolean).join(', ');
-    return s;
-  }
   function setV(id, v) { if ($(id)) $(id).value = v == null ? '' : v; }
 
   var searching = false;
   function searchAddr() {
     var q = $('aq').value.trim();
     var box = $('aRes');
-    if (q.length < 3) { box.innerHTML = '<div class="reslist"><div class="st">주소를 3글자 이상 넣어 주세요.</div></div>'; return; }
+    if (q.length < 3) { box.innerHTML = '<div class="reslist"><div class="st">' + esc(t('a.short')) + '</div></div>'; return; }
     if (searching) return;
     searching = true;
     var btn = $('abtn');
     btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
-    box.innerHTML = '<div class="reslist"><div class="st">주소를 찾고 있어요…</div></div>';
+    box.innerHTML = '<div class="reslist"><div class="st">' + esc(t('a.searching')) + '</div></div>';
 
     var iso = ISO[S.country] || '';
-    var ep = ENN(S.country);
     function done(rows) {
-      searching = false; btn.disabled = false; btn.textContent = '검색';
+      searching = false; btn.disabled = false; btn.textContent = t('s5.addr.btn');
       if (!rows.length) {
-        box.innerHTML = '<div class="reslist"><div class="st">' + esc(S.country) + ' 주소를 찾지 못했어요. 도로명과 도시를 함께 넣거나, 한 줄 주소 붙여넣기를 써 주세요.</div></div>';
+        box.innerHTML = '<div class="reslist"><div class="st">' + esc(t('a.notfound', { country: cnOf(S.country) })) + '</div></div>';
         return;
       }
-      box.innerHTML = '<div class="reslist" role="listbox" aria-label="주소 검색 결과">' + rows.map(function (r, i) {
-        return '<button type="button" role="option" data-i="' + i + '"><b>' + esc(r.t1 || '주소') + '</b><span>' + esc(r.t2) + (r.mism ? ' <em class="mism">· ' + esc(r.cc) + '</em>' : '') + '</span></button>';
+      box.innerHTML = '<div class="reslist" role="listbox" aria-label="' + esc(t('a.res.aria')) + '">' + rows.map(function (r, i) {
+        return '<button type="button" role="option" data-i="' + i + '"><b>' + esc(r.t1 || t('a.item')) + '</b><span>' + esc(r.t2) + (r.mism ? ' <em class="mism">· ' + esc(r.cc) + '</em>' : '') + '</span></button>';
       }).join('') + '</div>';
       box.querySelector('.reslist').addEventListener('click', function (e) {
         var b = e.target.closest('[data-i]'); if (!b) return;
         var r = rows[+b.dataset.i];
         setV('fA1', r.a1); setV('fA2', r.a2 || ''); setV('fCity', r.city); setV('fState', stCode(r.state, r.cc)); setV('fZip', (r.zip || '').replace(/\s+/g, ' ').trim());
         validate();
-        box.innerHTML = '<div class="reslist"><div class="st" style="color:var(--ok)">✔ 주소를 채웠어요. 동·호수만 확인해서 고쳐 주세요.</div></div>';
-        toast('주소를 채웠어요');
+        box.innerHTML = '<div class="reslist"><div class="st" style="color:var(--ok)">' + esc(t('a.filled')) + '</div></div>';
+        toast(t('a.filled.toast'));
         var target = $('fName');
         if (target && !target.value) { target.focus({ preventScroll: true }); }
       });
@@ -1858,17 +2776,16 @@ function splitOneLine(raw){
       var all = fs.map(function (f) {
         var p = f.properties || {};
         var a1 = joinStreet(p);
-        var a = { a1: a1, city: p.city || p.district || p.locality || p.county || '', state: p.state || '', zip: p.postcode || '', cc: p.countrycode || '' };
         var t2 = [p.city || p.district, p.state, p.postcode, p.country].filter(Boolean).join(', ');
-        return { t1: p.name && p.name !== p.street ? p.name : a1, t2: t2, a1: a.a1, city: a.city, state: a.state, zip: a.zip, cc: a.cc };
+        return { t1: p.name && p.name !== p.street ? p.name : a1, t2: t2, a1: a1, city: p.city || p.district || p.locality || p.county || '', state: p.state || '', zip: p.postcode || '', cc: p.countrycode || '' };
       });
       var hit = all.filter(function (r) { return !iso || String(r.cc).toUpperCase() === iso; });
       if (hit.length) return hit.slice(0, 6);
       if (all.length) { all.slice(0, 4).forEach(function (r) { r.mism = 1; }); return all.slice(0, 4); }
       return nominatim(q, iso);
     }).catch(function () { return nominatim(q, iso); }).then(done).catch(function () {
-      searching = false; btn.disabled = false; btn.textContent = '검색';
-      box.innerHTML = '<div class="reslist"><div class="st">검색이 잠시 안 되고 있어요. 한 줄 주소 붙여넣기로도 접수할 수 있어요.</div></div>';
+      searching = false; btn.disabled = false; btn.textContent = t('s5.addr.btn');
+      box.innerHTML = '<div class="reslist"><div class="st">' + esc(t('a.err')) + '</div></div>';
     });
   }
   function nominatim(q, iso) {
@@ -1895,19 +2812,19 @@ function splitOneLine(raw){
   /* 한 줄 주소 붙여넣기 */
   $('pasteBtn').addEventListener('click', function () {
     var raw = $('pasteBox').value.trim();
-    if (raw.length < 5) { toast('영문 주소를 붙여넣어 주세요'); return; }
+    if (raw.length < 5) { toast(t('p.short')); return; }
     try {
       var o = splitOneLine(raw);
-      if (!o) { toast('주소를 나누지 못했어요. 직접 적어 주세요'); return; }
+      if (!o) { toast(t('p.fail')); return; }
       setV('fA1', o.a1); setV('fA2', o.a2); setV('fCity', o.city); setV('fState', o.state); setV('fZip', o.zip);
       validate();
-      toast('칸을 나눠 채웠어요. 빠진 칸만 확인해 주세요');
-    } catch (e) { toast('주소를 나누지 못했어요. 직접 적어 주세요'); }
+      toast(t('p.ok'));
+    } catch (e) { toast(t('p.fail')); }
   });
 
   /* 검사 */
   var KO = /[\u3131-\u318e\uac00-\ud7a3]/;
-  var FIELDS = { name: ['fName', '이름'], a1: ['fA1', '주소'], a2: ['fA2', '주소 2'], city: ['fCity', '도시'], state: ['fState', '주·도'], zip: ['fZip', '우편번호'], tel: ['fTel', '연락처'], mail: ['fMail', '이메일'] };
+  var FIELDS = { name: ['fName', 'v.f.name'], a1: ['fA1', 'v.f.a1'], a2: ['fA2', 'v.f.a2'], city: ['fCity', 'v.f.city'], state: ['fState', 'v.f.state'], zip: ['fZip', 'v.f.zip'], tel: ['fTel', 'v.f.tel'], mail: ['fMail', 'v.f.mail'] };
   function validate() {
     var r = P5RC[S.country] || {};
     var v = {}, msgs = [], miss = [];
@@ -1918,48 +2835,48 @@ function splitOneLine(raw){
     });
     ['name', 'a1', 'a2', 'city', 'state'].forEach(function (k) {
       if (v[k] && KO.test(v[k])) {
-        msgs.push(['wn', '「' + FIELDS[k][1] + '」에 한글이 있어요. 영문으로 적어 주세요.']);
+        msgs.push(['wn', t('v.ko', { f: t(FIELDS[k][1]) })]);
         $(FIELDS[k][0]).classList.add('ko');
       }
     });
-    [['a1', '주소'], ['a2', '주소 2'], ['name', '이름'], ['city', '도시']].forEach(function (x) {
-      var t = v[x[0]]; if (!t) return;
-      var len = [].slice.call(t).length;
-      if (len > 50) { msgs.push(['no', x[1] + '가 ' + len + '자예요. EMS는 한 줄 50자를 넘으면 접수가 안 될 수 있어요. 두 줄로 나눠 주세요.']); $(FIELDS[x[0]][0]).classList.add('bad'); }
-      else if (len > 35) { msgs.push(['wn', x[1] + '가 ' + len + '자예요. EMS 주소는 한 줄 35자까지라 두 줄로 나누는 게 좋아요.']); }
+    [['a1', 'v.f.a1'], ['a2', 'v.f.a2'], ['name', 'v.f.name'], ['city', 'v.f.city']].forEach(function (x) {
+      var tx = v[x[0]]; if (!tx) return;
+      var len = [].slice.call(tx).length;
+      if (len > 50) { msgs.push(['no', t('v.len50', { f: t(x[1]), len: len })]); $(FIELDS[x[0]][0]).classList.add('bad'); }
+      else if (len > 35) { msgs.push(['wn', t('v.len35', { f: t(x[1]), len: len })]); }
     });
-    if (!v.name) miss.push('이름');
-    if (!v.a1) miss.push('주소');
-    if (!v.city) miss.push('도시');
-    if (r.stReq && !v.state) miss.push(r.stName || '주·도');
-    if (!v.zip && !r.zipFix) miss.push('우편번호');
-    if (!v.tel) miss.push('연락처');
-    if (!v.mail) miss.push('이메일');
-    if (v.zip && r.zip && !r.zip.test(v.zip)) { msgs.push(['no', '우편번호가 이 나라 형식이 아니에요 — ' + (r.zipHint || '형식을 확인해 주세요')]); $('fZip').classList.add('bad'); }
+    if (!v.name) miss.push(t('v.f.name'));
+    if (!v.a1) miss.push(t('v.f.a1'));
+    if (!v.city) miss.push(t('v.f.city'));
+    if (r.stReq && !v.state) miss.push(I.trStName(r.stName) || t('v.f.state'));
+    if (!v.zip && !r.zipFix) miss.push(t('v.f.zip'));
+    if (!v.tel) miss.push(t('v.f.tel'));
+    if (!v.mail) miss.push(t('v.f.mail'));
+    if (v.zip && r.zip && !r.zip.test(v.zip)) { msgs.push(['no', t('v.zipfmt', { hint: I.trZipHint(r.zipHint) || t('v.zipfmt.default') })]); $('fZip').classList.add('bad'); }
     if (v.state && r.st === 'US' && !/^[A-Za-z]{2}$/.test(v.state)) {
       if (P5US[v.state.toLowerCase()]) { $('fState').value = P5US[v.state.toLowerCase()]; v.state = $('fState').value; }
-      else { msgs.push(['no', '미국 주는 2자리로 적어 주세요 (예: CA)']); $('fState').classList.add('bad'); }
+      else { msgs.push(['no', t('v.us')]); $('fState').classList.add('bad'); }
     }
-    if (v.tel && !/^[0-9()+.\-\s]{6,20}$/.test(v.tel)) { msgs.push(['wn', '연락처는 숫자와 - 만 넣어 주세요']); $('fTel').classList.add('bad'); }
-    if (v.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.mail)) { msgs.push(['no', '이메일 주소 형식을 확인해 주세요']); $('fMail').classList.add('bad'); }
+    if (v.tel && !/^[0-9()+.\-\s]{6,20}$/.test(v.tel)) { msgs.push(['wn', t('v.tel')]); $('fTel').classList.add('bad'); }
+    if (v.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.mail)) { msgs.push(['no', t('v.mail')]); $('fMail').classList.add('bad'); }
     var fromName = String($('fFromName') ? $('fFromName').value : '').trim();
     var fromTel = String($('fFromTel') ? $('fFromTel').value : '').trim();
-    if (!fromName && !fromTel) msgs.push(['wn', '보내는 분 성함·연락처를 넣어 주시면 접수 확인과 발송 안내가 빨라져요.']);
-    else if (!fromName) msgs.push(['wn', '보내는 분 성함을 넣어 주세요.']);
-    else if (!fromTel) msgs.push(['wn', '보내는 분 연락처를 넣어 주시면 발송 중 문제가 생겼을 때 바로 연락드릴 수 있어요.']);
+    if (!fromName && !fromTel) msgs.push(['wn', t('v.from1')]);
+    else if (!fromName) msgs.push(['wn', t('v.from2')]);
+    else if (!fromTel) msgs.push(['wn', t('v.from3')]);
 
     var h = '';
     if (!miss.length && !msgs.length) {
-      h = '<div class="li ok"><span>✔</span><span>필요한 항목이 다 들어갔어요. 아래 버튼을 누르면 접수 내용이 복사되고, 이어서 카카오톡 보내기 안내가 나와요.</span></div>';
+      h = '<div class="li ok"><span>✔</span><span>' + esc(t('v.ok')) + '</span></div>';
     } else {
-      if (miss.length) h += '<div class="li no"><span>•</span><span>아직 비어 있어요: ' + esc(miss.join(', ')) + '</span></div>';
+      if (miss.length) h += '<div class="li no"><span>•</span><span>' + esc(t('v.miss', { list: miss.join(', ') })) + '</span></div>';
       msgs.forEach(function (m) { h += '<div class="li ' + m[0] + '"><span>•</span><span>' + esc(m[1]) + '</span></div>'; });
     }
     $('chk').innerHTML = h;
     return { miss: miss, msgs: msgs, ok: !miss.length && !msgs.some(function (m) { return m[0] === 'no'; }) };
   }
 
-  /* 접수 양식 만들기 */
+  /* 접수 양식 만들기 (화면 언어로) */
   function build() {
     if (!S.country) return '';
     var Q = quoteAll();
@@ -1968,44 +2885,53 @@ function splitOneLine(raw){
     var L = '━━━━━━━━━━━━';
     var v = function (id) { var el = $(id); return el ? String(el.value || '').trim() : ''; };
     var bx = Q.bx;
-    var t = '[정읍영원우체국 해외배송 사전접수]\n' + L + '\n';
-    t += '📍 도착 국가: ' + S.country + (ENN(S.country) ? ' (' + ENN(S.country) + ')' : '') + '\n';
-    t += '🚚 운송 방법: ' + (m ? MLAB[m.key] : '—') +
-      (m && (m.st === 'ask' || m.ref) ? ' · [우체국 확인 필요]' : '') +
-      (m && m.total != null ? ' · ' + (m.dtotal != null && m.dtotal < m.total ? '사전접수 약 ' + won(m.dtotal) + '원 (창구 ' + won(m.total) + '원)' : '약 ' + won(m.total) + '원') : ' · 요금 문의') + '\n';
-    if (m && (m.st === 'ask' || m.ref)) {
+    var askM = m && (m.st === 'ask' || m.ref);
+    var out = '';
+    out += t(askM ? 'cs.title.ask' : 'cs.title') + '\n' + L + '\n';
+    out += t('cs.country') + ': ' + cnOf(S.country) + (I.lang === 'kr' ? (ENN(S.country) ? ' (' + ENN(S.country) + ')' : '') : ' (' + S.country + ')') + '\n';
+    out += t('cs.method') + ': ' + (m ? mlab(m.key) : '—') +
+      (askM ? ' · ' + t('cs.ask') : '') +
+      (m && m.total != null
+        ? ' · ' + (m.dtotal != null && m.dtotal < m.total
+          ? t('cs.pre') + ' ' + I.money(m.dtotal) + ' (' + t('cs.counter') + ' ' + I.money(m.total) + ')'
+          : I.money(m.total))
+        : ' · ' + t('s4.askprice')) + '\n';
+    if (askM) {
       var askR = askReasonOf(m);
-      t += '⚠️ 바로 접수가 아니에요 — 우체국 확인 후 접수돼요.\n';
-      if (askR) t += '   확인 사유: ' + askR + '\n';
+      out += t('cs.askline') + '\n';
+      if (askR) out += t('cs.reason') + tr(askR) + '\n';
     } else if (m && m.st === 'warn') {
       var warnR = askReasonOf(m);
-      if (warnR) t += '⚠️ 접수 전 확인: ' + warnR + '\n';
+      if (warnR) out += t('cs.warnline') + tr(warnR) + '\n';
     }
-    t += '📦 ' + (bx.d ? bx.name + ' 상자 ' + bx.d.join('×') + 'cm' : '직접 포장 ' + Q.dims.join('×') + 'cm') + ' · 약 ' + (Q.kg || 0) + 'kg\n';
-    t += '🛍 보낼 물건: ' + (S.items.length ? S.items.map(itemName).join(', ') : '—') + '\n\n';
-    t += '👤 보내는 분\n';
-    t += '성함 Name: ' + (v('fFromName') || '—') + '\n';
-    t += '연락처 Mobile: ' + (v('fFromTel') || '—') + '\n\n';
-    t += '👤 받는 분\n';
-    t += '이름 Name: ' + (v('fName') || '—') + '\n';
-    t += '국가 Country: ' + S.country + (ENN(S.country) ? ' · ' + ENN(S.country) : '') + '\n';
-    t += '우편번호 ZipCode: ' + (r.zipNoHyphen ? v('fZip').replace(/-/g, '') : (r.zipFix || v('fZip') || '—')) + '\n';
-    t += '주소 Detail: ' + ([v('fA1'), v('fA2')].filter(Boolean).join(' ') || '—') + '\n';
-    t += '도시 City: ' + (v('fCity') || '—') + '\n';
-    t += '주 State: ' + (v('fState') || '—') + '\n';
-    t += '연락처 Mobile: ' + ([v('fCc'), v('fTel')].filter(Boolean).join(' ') || '—') + '\n';
-    t += '이메일 Email: ' + (v('fMail') || '—') + '\n';
-    if (v('fReq')) t += '요청사항: ' + v('fReq') + '\n';
-    t += '\n' + L + '\n';
-    t += '🔒 이 내용은 화면에서만 만들어졌어요. 카카오톡으로 보내실 때만 우체국에 전달돼요.\n';
-    return t;
+    var bxTxt = bx.d
+      ? (I.box(bx.id) ? I.box(bx.id).name : bx.name) + t('qs.box') + bx.d.join('×') + 'cm'
+      : t('qs.own') + ' ' + Q.dims.join('×') + 'cm';
+    out += t('cs.box') + ' ' + bxTxt + ' · ' + (I.lang === 'kr' ? '약 ' : I.lang === 'ja' ? '約 ' : 'about ') + (Q.kg || 0) + 'kg\n';
+    out += t('cs.items') + ': ' + (S.items.length ? S.items.map(itemName).join(', ') : '—') + '\n\n';
+    out += t('cs.from') + '\n';
+    out += t('cs.name') + ': ' + (v('fFromName') || '—') + '\n';
+    out += t('cs.tel') + ': ' + (v('fFromTel') || '—') + '\n\n';
+    out += t('cs.to') + '\n';
+    out += t('cs.name') + ': ' + (v('fName') || '—') + '\n';
+    out += t('cs.country2') + ': ' + cnOf(S.country) + (I.lang === 'kr' ? (ENN(S.country) ? ' · ' + ENN(S.country) : '') : ' · ' + S.country) + '\n';
+    out += t('cs.zip') + ': ' + (r.zipNoHyphen ? v('fZip').replace(/-/g, '') : (r.zipFix || v('fZip') || '—')) + '\n';
+    out += t('cs.addr') + ': ' + ([v('fA1'), v('fA2')].filter(Boolean).join(' ') || '—') + '\n';
+    out += t('cs.city') + ': ' + (v('fCity') || '—') + '\n';
+    out += t('cs.state') + ': ' + (v('fState') || '—') + '\n';
+    out += t('cs.tel') + ': ' + ([v('fCc'), v('fTel')].filter(Boolean).join(' ') || '—') + '\n';
+    out += t('cs.mail') + ': ' + (v('fMail') || '—') + '\n';
+    if (v('fReq')) out += t('cs.req') + ': ' + v('fReq') + '\n';
+    out += '\n' + L + '\n';
+    out += t('cs.privacy') + '\n';
+    return out;
   }
 
   function send(e) {
     if (e && e.preventDefault) e.preventDefault();
     var va = validate();
     if (!va.ok) {
-      toast(va.miss.length ? '아직 비어 있는 칸이 있어요: ' + va.miss.join(', ') : '확인이 필요한 항목이 있어요');
+      toast(va.miss.length ? t('v.toast.miss', { list: va.miss.join(', ') }) : t('v.toast.no'));
       var box = $('chk');
       if (box) box.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
@@ -2015,32 +2941,50 @@ function splitOneLine(raw){
     $('pv').textContent = text;
     var btn = $('send');
     var lab = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = '접수 내용 복사 중…'; }
+    if (btn) { btn.disabled = true; btn.textContent = t('t.copying'); }
     copyText(text).then(function (okv) {
       if (btn) { btn.disabled = false; btn.textContent = lab; }
       openSheet(okv);
     });
   }
 
-  /* 복사 결과 안내 시트: 복사 성공 → 카톡 열기 안내 / 실패 → 직접 복사할 수 있는 칸 */
-  var lastText = '';
+  /* 복사 결과 안내 시트 */
+  var lastText = '', lastOk = false;
   function openSheet(okv) {
+    lastOk = !!okv;
     var sh = $('sendSheet');
     if (!sh) return;
+    var kr = I.lang === 'kr';
     $('ssIc').textContent = okv ? '✔' : '!';
     $('ssIc').className = 'ss-ic' + (okv ? '' : ' warn');
-    $('ssTitle').textContent = okv ? (ASK5 ? '확인 요청 내용이 복사되었습니다' : '접수 내용이 복사되었습니다') : (ASK5 ? '확인 요청 내용을 준비했어요' : '접수 내용을 준비했어요');
-    $('ssDesc').textContent = okv
-      ? (ASK5 ? '우체국 확인이 필요한 접수예요. 카카오톡에 붙여넣어 확인을 요청해 주세요!' : '카카오톡 채팅방 입력창에 붙여넣기 해 주세요!')
-      : (ASK5 ? '아래 내용을 길게 눌러 복사한 뒤 카카오톡에 붙여넣어 확인을 요청해 주세요.' : '아래 내용을 길게 눌러 복사한 뒤 카카오톡에 붙여넣어 주세요.');
+    $('ssTitle').textContent = okv ? t(ASK5 ? 'sh.ok.title.ask' : 'sh.ok.title') : t(ASK5 ? 'sh.manual.title.ask' : 'sh.manual.title');
+    $('ssDesc').textContent = okv ? t(ASK5 ? 'sh.ok.desc.ask' : 'sh.ok.desc') : t(ASK5 ? 'sh.manual.desc.ask' : 'sh.manual.desc');
     $('ssSteps').hidden = !okv;
     $('ssManual').hidden = !!okv;
+    $('ssWarn').textContent = t('sh.manual.warn');
     $('ssText').value = lastText;
+    $('ssText').setAttribute('aria-label', t('s5.preview'));
+    /* 단계 안내 */
+    $('ssStep1').innerHTML = okv && kr ? t('sh.step1.kr') : t('sh.step1');
+    $('ssStep2').innerHTML = t('sh.step2');
+    $('ssStep3').innerHTML = t('sh.step3');
+    /* 보내는 곳: KR은 카카오톡, EN/JP는 인스타 DM + 카카오톡 */
+    var ig = $('ssIg'), kak = $('ssKakao');
+    ig.hidden = kr;
+    ig.setAttribute('href', IG);
+    $('ssIgTxt').textContent = t('sh.ig');
+    kak.setAttribute('href', KAKAO);
+    kak.textContent = t('sh.kakao');
+    var alt = $('ssAlt');
+    if (kr) { alt.hidden = true; alt.textContent = ''; }
+    else { alt.hidden = false; alt.textContent = t('sh.altsend.kakao'); }
+    $('ssCopy').textContent = t('sh.copy');
+    $('ssClose').textContent = t('sh.close');
     sh.hidden = false;
     document.body.style.overflow = 'hidden';
     try {
       if (!okv) { $('ssText').focus(); $('ssText').select(); }
-      else { $('ssKakao').focus({ preventScroll: true }); }
+      else { (kr ? kak : ig).focus({ preventScroll: true }); }
     } catch (x) { }
   }
   function closeSheet() {
@@ -2053,8 +2997,8 @@ function splitOneLine(raw){
   $('ssBg').addEventListener('click', closeSheet);
   $('ssCopy').addEventListener('click', function () {
     copyText(lastText).then(function (okv) {
-      if (okv) { openSheet(true); toast('접수 내용을 복사했어요. 카카오톡에 붙여넣어 주세요'); }
-      else { toast('복사가 안 됐어요. 위 내용을 길게 눌러 직접 복사해 주세요'); }
+      if (okv) { openSheet(true); toast(t('t.copyOk')); }
+      else { toast(t('t.copyFail')); }
     });
   });
   $('ssText').addEventListener('click', function () { try { this.focus(); this.select(); } catch (e) { } });
@@ -2069,7 +3013,6 @@ function splitOneLine(raw){
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () { ok(true); }, function () { ok(fallbackCopy(text)); });
-          /* 복사가 응답 없이 멈춰도 막히지 않도록 한 번 더 폴백 시도 */
           setTimeout(function () { if (!done) ok(fallbackCopy(text)); }, 1500);
           return;
         }
@@ -2090,10 +3033,10 @@ function splitOneLine(raw){
   }
   var toastT;
   function toast(msg) {
-    var t = $('toast');
-    t.textContent = msg; t.classList.add('on');
+    var tEl = $('toast');
+    tEl.textContent = msg; tEl.classList.add('on');
     clearTimeout(toastT);
-    toastT = setTimeout(function () { t.classList.remove('on'); }, 3200);
+    toastT = setTimeout(function () { tEl.classList.remove('on'); }, 3200);
   }
 
   /* 폼 입력 → 실시간 검사 */
@@ -2111,16 +3054,69 @@ function splitOneLine(raw){
       if (S.step === 5) $('pv').textContent = build();
     });
   });
-      $('pvFold').addEventListener('toggle', function () { if ($('pvFold').open) $('pv').textContent = build(); });
+  $('pvFold').addEventListener('toggle', function () { if ($('pvFold').open) $('pv').textContent = build(); });
+
+  /* ---------- 언어 전환 ---------- */
+  function langButtons() {
+    var bs = document.querySelectorAll('#langs button');
+    [].forEach.call(bs, function (b) {
+      var on = b.dataset.lang === I.lang;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.classList.toggle('on', on);
+    });
+  }
+  function applyLang() {
+    I.apply(document);
+    document.title = I.lang === 'kr' ? '정읍영원우체국 해외배송 견적기'
+      : I.lang === 'ja' ? 'チョンウプ・ヨンウォン郵便局 海外発送 見積'
+        : 'Jeongeup Yeongwon Post Office · International Shipping Quote';
+    var sh = $('sendSheet');
+    if (sh && !sh.hidden) openSheet(lastOk);
+    langButtons();
+    /* 4단계 상담 링크: KR=카카오톡, EN/JP=인스타 DM */
+    var kak = $('kakao');
+    if (kak) {
+      if (I.lang === 'kr') { kak.setAttribute('href', KAKAO); kak.textContent = t('s4.kakao'); }
+      else { kak.setAttribute('href', IG); kak.textContent = t('s4.ig'); }
+    }
+    $('kgHint') && updateKgHint();
+    renderQuick();
+    renderCountries();
+    renderItems();
+    if (S.country) buildCC();
+    updateHints();
+    if (MAXSTEP >= 3) renderBoxes();
+    if (S.step === 4) render4();
+    if (S.step === 5) render5();
+    renderBar();
+    updateSteps();
+    if (S.country && S.step >= 5) $('pv').textContent = build();
+  }
+  function setLang(l) {
+    if (l === I.lang) return;
+    I.set(l);
+    applyLang();
+  }
+  var langsEl = $('langs');
+  if (langsEl) langsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]'); if (!b) return;
+    setLang(b.dataset.lang);
+  });
 
   /* ---------- 시작 ---------- */
+  I.set('kr');
+  I.apply(document);
   renderQuick();
   renderCountries();
   buildCC();
   setTab('search');
   renderBar();
   updateSteps();
-  window.__app = { S: S, go: go, quoteAll: quoteAll, build: build, validate: validate, searchAddr: searchAddr, methodOf: methodOf };
+  langButtons();
+  window.__app = {
+    S: S, go: go, quoteAll: quoteAll, build: build, validate: validate, searchAddr: searchAddr,
+    methodOf: methodOf, setLang: setLang, itemName: itemName
+  };
 })();
 
 </script>
