@@ -2648,7 +2648,7 @@ window.I18N = (function () {
       '<span class="t">' + esc(mlab(m.key)) + '</span>' +
       (isAsk ? '<span class="wflag">' + esc(t('s5.needcheck')) + '</span>' : '') +
       '<button type="button" class="chg" id="chg">' + esc(t('s5.change')) + '</button></div>' +
-      '<div class="sl2"><span class="t">' + esc(bxName) + (Q.kg ? '(' + Q.kg + 'kg)' : '') + '</span>' +
+      '<div class="sl2"><span class="t">' + esc(bxName) + (Q.kg ? (I.lang === 'kr' ? '(' : ' (') + Q.kg + 'kg)' : '') + '</span>' +
       '<span class="sep">·</span><span class="t">' + esc(priceTxt) + '</span></div>';
     $('chg').addEventListener('click', function () { go(4); });
     var a5 = $('askStep5');
@@ -2977,8 +2977,7 @@ window.I18N = (function () {
     kak.setAttribute('href', KAKAO);
     kak.textContent = t('sh.kakao');
     var alt = $('ssAlt');
-    if (kr) { alt.hidden = true; alt.textContent = ''; }
-    else { alt.hidden = false; alt.textContent = t('sh.altsend.kakao'); }
+    alt.hidden = true; alt.textContent = '';
     $('ssCopy').textContent = t('sh.copy');
     $('ssClose').textContent = t('sh.close');
     sh.hidden = false;
