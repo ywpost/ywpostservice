@@ -1420,7 +1420,8 @@ window.I18N = (function () {
   /* 접수 중지·미취급 */
   R(/^이 나라는 EMS 프리미엄으로도 배터리 든 제품을 받지 않아요\. 우체국에 문의해 주세요\.\s*/, 'This country does not accept battery-powered products even by EMS Premium. Please ask us first.', 'この国はEMSプレミアムでもバッテリー入り製品を受け付けません。お問い合わせください。');
   R(/^지금은 이 나라로 (.+?) 접수가 중지돼 있어요\.\s*/, function (m) {
-    return sv(m[1], 'en') + ' is currently suspended for this country.';
+    var s = sv(m[1], 'en');
+    return s.charAt(0).toUpperCase() + s.slice(1) + ' is currently suspended for this country.';
   }, function (m) {
     return '現在この国への' + sv(m[1], 'ja') + 'の受付を停止しています。';
   });
