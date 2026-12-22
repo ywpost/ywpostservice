@@ -105,6 +105,19 @@ h1{font-size:25px;font-weight:800;letter-spacing:-.045em;line-height:1.3;margin-
 .copy.done{background:var(--ok)}
 .addr-hint{font-size:12px;color:var(--ink3);line-height:1.5;margin-top:9px;letter-spacing:-.015em;word-break:keep-all}
 .addr-hint b{color:var(--ink2);font-weight:700}
+.addr .v small{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em}
+.shipreq{margin-top:10px;background:var(--pri-l);border:1.5px solid var(--pri-line);border-radius:14px;padding:12px 13px}
+.shipreq .k{font-size:12.5px;font-weight:800;color:var(--pri-d);letter-spacing:-.02em;line-height:1.35}
+.shipreq .v{margin-top:5px;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.4;word-break:keep-all}
+.must{margin-top:8px;background:var(--warn-l);border:1.5px solid var(--warn-line);border-radius:14px;padding:12px 13px}
+.must .k{font-size:12.5px;font-weight:800;color:var(--warn);letter-spacing:-.02em;line-height:1.35}
+.must ul{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.must li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.55;color:#9F1239;letter-spacing:-.015em;word-break:keep-all}
+.must li:before{content:"✔";position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:var(--warn)}
+.must li b{font-weight:800;color:#881337}
+.must li .why{display:block;margin-top:1px;font-size:11.5px;font-weight:600;color:var(--warn);line-height:1.5}
+.must li.ex{padding:7px 9px 7px 17px;background:#fff;border:1px dashed var(--warn-line);border-radius:9px;font-weight:700;overflow-wrap:anywhere}
+.must li.ex:before{left:8px;top:7px}
 
 /* ---------- checklist ---------- */
 .checks{display:flex;flex-direction:column;gap:8px}
@@ -227,14 +240,27 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
         <p>직접 구매한 물건이나 쇼핑몰에서 주문한 물건을 아래 주소로 받으시면 돼요.</p>
         <div class="addr">
           <div class="addr-row"><span class="k">우편번호</span><b class="v num">56146</b></div>
-          <div class="addr-row"><span class="k">주소</span><b class="v">전북특별자치도 정읍시 영원면 영원로 1084-1 정읍영원우체국 고객님 이름(국가)</b></div>
-          <div class="addr-row"><span class="k">받는 분</span><b class="v">정읍영원우체국 고객님 이름(국가)</b></div>
+          <div class="addr-row"><span class="k">받는사람</span><b class="v">고객님 이름(국가)</b></div>
+          <div class="addr-row"><span class="k">주소</span><b class="v">전라북도 정읍시 영원면 영원로 1084-1 영원우체국 고객님 이름(국가)</b></div>
+          <div class="addr-row"><span class="k">전화번호</span><b class="v">010-8040-3445 <small>(국내번호 기재용)</small></b></div>
           <button type="button" class="copy" id="copyAddr" aria-label="수취 주소 복사">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
             <span>주소 복사</span>
           </button>
         </div>
-        <p class="addr-hint">쇼핑몰 주문 시 주소와 받는 분 모두 <b>정읍영원우체국</b> 뒤에 <b>고객님 이름(국가)</b>처럼 적어 주세요. 예) 정읍영원우체국 홍길동(미국)</p>
+        <div class="shipreq">
+          <p class="k">📌 배송요청사항에 반드시 작성</p>
+          <p class="v">“우체국 옆 철문 뒤 후문에 놔주세요”</p>
+        </div>
+        <div class="must">
+          <p class="k">⚠️ 주문 시 필수사항</p>
+          <ul>
+            <li><b>주소 뒤에 이름(국가) 반드시 기재</b><span class="why">받는사람 칸에만 넣으면 마스킹되어 확인이 안 돼요</span></li>
+            <li><b>받는사람 = 고객님 본인 이름</b></li>
+            <li class="ex">예) 전라북도 정읍시 영원면 영원로 1084-1 영원우체국 홍길동(한국)</li>
+            <li><b>이름 누락 시 물품 확인 불가</b></li>
+          </ul>
+        </div>
       </li>
 
       <li class="step" id="step3">
@@ -353,7 +379,7 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
 <script>
 (function () {
   'use strict';
-  var ADDRESS = '56146 전북특별자치도 정읍시 영원면 영원로 1084-1 정읍영원우체국 고객님 이름(국가)\n받는 분: 정읍영원우체국 고객님 이름(국가)';
+  var ADDRESS = '우편번호: 56146\n받는사람: 고객님 이름(국가)\n주소: 전라북도 정읍시 영원면 영원로 1084-1 영원우체국 고객님 이름(국가)\n전화번호: 010-8040-3445 (국내번호 기재용)\n배송요청사항: “우체국 옆 철문 뒤 후문에 놔주세요”';
   var btn = document.getElementById('copyAddr');
   var label = btn.querySelector('span');
   var toast = document.getElementById('toast');
@@ -385,7 +411,7 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
   function done() {
     btn.classList.add('done');
     label.textContent = '복사했어요';
-    showToast('주소를 복사했어요<small>고객님 이름(국가) 부분을 실제 이름과 국가로 바꿔 주세요</small>');
+    showToast('주소를 복사했어요<small>고객님 이름(국가)은 본인 이름과 국가로 바꾸고, 배송요청사항도 꼭 적어 주세요</small>');
     clearTimeout(btnTimer);
     btnTimer = setTimeout(function () {
       btn.classList.remove('done');
