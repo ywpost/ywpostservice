@@ -518,6 +518,7 @@ function notices(n){
   if(DELAY8.includes(n)) a.push(['warn','배송 지연','별도 안내 시까지 주요 항공사 운항 스케줄 변경과 연말연시 성수기 물량 집중으로 배송이 지연될 수 있어요 (12월 11일 공지).']);
   if(n==='스리랑카'||n==='방글라데시') a.push(['warn','항공 지연','항공 스페이스 부족으로 EMS·항공소포가 지연되고 있어요. 별도 안내 시까지 이어져요 (12월 11일 공지). '+(n==='방글라데시'?'EMS 프리미엄과 선편소포는 접수돼요.':'EMS 프리미엄은 접수돼요.')]);
   if(n==='미국') a.push(['warn','미국 관세','미국은 모든 우편물에 관세가 붙어요(품목별 관세에 최대 12.5% 추가). 대가 없는 개인 간 선물로 받는 사람 기준 하루 100달러 이하면 면세예요. 쇼핑몰 구매품·대리구매·받는 분이 돈을 보낸 물건은 면세가 안 돼요. 서적·CD 같은 정보성 물품은 추가 관세가 없어요.']);
+  if(n==='브라질') a.push(['warn','브라질 HS코드','12월 24일 시행. 2027년 1월 1일 도착분부터 HS코드가 한국 기준 6자리에서 브라질 기준 8자리로 바뀌어요. 물품가액이 정확하지 않으면 개장검사·세관 계류·반송될 수 있어요 (12월 17일 공지).']);
   if(EU.includes(n)){
     let m='유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고';
     m+=['독일','네덜란드','스웨덴'].includes(n)?', 150유로 이하 판매용은 PID가 있어야 접수돼요.':', 150유로 이하 판매용은 지금 EMS 프리미엄으로만 접수돼요.';
@@ -958,6 +959,7 @@ window.I18N = (function () {
   K('s4.crumb.own', '직접 포장', 'Own packaging', '自分で梱包');
   K('s4.notice.delay', '배송 지연 안내', 'Delivery delay notice', '配送遅延のお知らせ');
   K('s4.notice.customs', '관세·면세 안내', 'Customs & duty-free notice', '関税・免税のご案内');
+  K('s4.notice.hscode', 'HS코드·통관 안내', 'HS code & customs notice', 'HSコード・通関のご案内');
   K('s4.notice.general', '발송 안내', 'Shipping notice', '発送のご案内');
   K('s4.notice.more', ' 외 {n}건', ' +{n} more', ' 他{n}件');
   K('s4.alert.title', '바로 접수되지 않아요', 'Not accepted as-is', 'そのままでは受付できません');
@@ -1513,10 +1515,12 @@ window.I18N = (function () {
     '물품 제한': ['Item restrictions', '物品制限'],
     '접수 중지': ['Suspended', '受付停止'],
     '항공 지연': ['Air delay', '航空遅延'],
+    '브라질 HS코드': ['Brazil HS code', 'ブラジルHSコード'],
     'EMS 프리미엄만 가능': ['EMS Premium only', 'EMSプレミアムのみ'],
     '발송 안내': ['Shipping notice', '発送のご案内']
   };
   var NOTICE_TEXT = {
+    '12월 24일 시행. 2027년 1월 1일 도착분부터 HS코드가 한국 기준 6자리에서 브라질 기준 8자리로 바뀌어요. 물품가액이 정확하지 않으면 개장검사·세관 계류·반송될 수 있어요 (12월 17일 공지).': 'Effective 24 December. From arrivals on 1 January 2027, HS codes change from Korea\'s 6-digit code to Brazil\'s 8-digit code. If the item value is not accurate, the parcel may be opened for inspection, held at customs or returned (notice of 17 December).',
     '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요.': 'EMS and parcels can\'t be sent to this country right now, so only EMS Premium is available.',
     '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (공항 폐쇄, 10월 12일 공지)': 'EMS and parcels can\'t be sent to this country right now, so only EMS Premium is available (airport closed, notice of 12 October).',
     '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (부에노스아이레스 공항 공사, 10월 8일 공지)': 'EMS and parcels can\'t be sent to this country right now, so only EMS Premium is available (Buenos Aires airport works, notice of 8 October).',
@@ -1534,6 +1538,7 @@ window.I18N = (function () {
     '유럽연합(EU) 나라예요. 개인 간 선물은 45유로 이하면 관세·부가세가 없고, 넘으면 받는 분이 내요. 판매용(사업자) 물품은 PID(제품식별번호) 입력과 통관처리수수료(품목당 2유로)가 추가되고, 150유로 이하 판매용은 PID가 있어야 접수돼요. 독일은 개인 선물도 45유로를 넘으면 EMS 프리미엄으로 접수해요.': 'This is an EU country. Gifts between individuals are free of duty and VAT up to EUR 45; above that the recipient pays. Commercial goods need a PID (product identifier) and a customs handling fee (EUR 2 per item); commercial shipments up to EUR 150 are accepted only with a PID. In Germany, personal gifts over EUR 45 go by EMS Premium.'
   };
   var NOTICE_JA = {
+    '12월 24일 시행. 2027년 1월 1일 도착분부터 HS코드가 한국 기준 6자리에서 브라질 기준 8자리로 바뀌어요. 물품가액이 정확하지 않으면 개장검사·세관 계류·반송될 수 있어요 (12월 17일 공지).': '12月24日施行。2027年1月1日到着分から、HSコードが韓国基準の6桁からブラジル基準の8桁に変わります。品物の価額が正確でない場合、開封検査・税関での保留・返送となることがあります（12月17日のお知らせ）。',
     '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요.': '現在この国へはEMS・小包を送れないため、EMSプレミアムのみ利用できます。',
     '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (공항 폐쇄, 10월 12일 공지)': '現在この国へはEMS・小包を送れないため、EMSプレミアムのみ利用できます（空港閉鎖、10月12日のお知らせ）。',
     '지금 이 나라로는 EMS·소포를 보낼 수 없어 EMS 프리미엄으로만 보낼 수 있어요. (부에노스아이레스 공항 공사, 10월 8일 공지)': '現在この国へはEMS・小包を送れないため、EMSプレミアムのみ利用できます（ブエノスアイレス空港工事、10月8日のお知らせ）。',
@@ -2369,6 +2374,7 @@ window.I18N = (function () {
     for (var i = 0; i < nt.length; i++) {
       var x = nt[i][1];
       if (x.indexOf('지연') >= 0) return t('s4.notice.delay');
+      if (x.indexOf('HS코드') >= 0) return t('s4.notice.hscode');
       if (x.indexOf('관세') >= 0 || x.indexOf('통관') >= 0) return t('s4.notice.customs');
     }
     return t('s4.notice.general');
