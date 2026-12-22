@@ -227,14 +227,14 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
         <p>직접 구매한 물건이나 쇼핑몰에서 주문한 물건을 아래 주소로 받으시면 돼요.</p>
         <div class="addr">
           <div class="addr-row"><span class="k">우편번호</span><b class="v num">56146</b></div>
-          <div class="addr-row"><span class="k">주소</span><b class="v">전북특별자치도 정읍시 영원면 영원로 1084-1 정읍영원우체국</b></div>
-          <div class="addr-row"><span class="k">받는 분</span><b class="v">정읍영원우체국 (고객님 성함)</b></div>
+          <div class="addr-row"><span class="k">주소</span><b class="v">전북특별자치도 정읍시 영원면 영원로 1084-1 정읍영원우체국 고객님 이름(국가)</b></div>
+          <div class="addr-row"><span class="k">받는 분</span><b class="v">정읍영원우체국 고객님 이름(국가)</b></div>
           <button type="button" class="copy" id="copyAddr" aria-label="수취 주소 복사">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
             <span>주소 복사</span>
           </button>
         </div>
-        <p class="addr-hint">쇼핑몰 주문 시 받는 분은 <b>정읍영원우체국 (고객님 성함)</b>처럼 적어 주세요. 괄호 안에 고객님 성함을 쓰시면 누구 물건인지 바로 확인돼요.</p>
+        <p class="addr-hint">쇼핑몰 주문 시 주소와 받는 분 모두 <b>정읍영원우체국</b> 뒤에 <b>고객님 이름(국가)</b>처럼 적어 주세요. 예) 정읍영원우체국 홍길동(미국)</p>
       </li>
 
       <li class="step" id="step3">
@@ -353,7 +353,7 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
 <script>
 (function () {
   'use strict';
-  var ADDRESS = '받는 분: 정읍영원우체국 (고객님 성함)\n우편번호: 56146\n주소: 전북특별자치도 정읍시 영원면 영원로 1084-1 정읍영원우체국';
+  var ADDRESS = '56146 전북특별자치도 정읍시 영원면 영원로 1084-1 정읍영원우체국 고객님 이름(국가)\n받는 분: 정읍영원우체국 고객님 이름(국가)';
   var btn = document.getElementById('copyAddr');
   var label = btn.querySelector('span');
   var toast = document.getElementById('toast');
@@ -385,7 +385,7 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
   function done() {
     btn.classList.add('done');
     label.textContent = '복사했어요';
-    showToast('주소를 복사했어요<small>괄호 안에 고객님 성함을 적어 주세요</small>');
+    showToast('주소를 복사했어요<small>고객님 이름(국가) 부분을 실제 이름과 국가로 바꿔 주세요</small>');
     clearTimeout(btnTimer);
     btnTimer = setTimeout(function () {
       btn.classList.remove('done');
